@@ -165,6 +165,19 @@ def seniority_terms_in_title(title: str, excluded_terms: list[str]) -> set[str]:
     return {term for term in excluded_terms if set(normalized(term).split()) <= tokens}
 
 
+def title_is_plausible(title: str, config: dict) -> bool:
+    """Can this title qualify at all, judged from the title alone?
+
+    Collectors use this to avoid spending a request per posting on roles that
+    the eligibility rules would discard anyway. It must stay consistent with
+    ``evaluate``: keyword relevance and seniority are both title-only rules.
+    """
+    if not title_matches(title, config.get("search_keywords", [])):
+        return False
+    senior = seniority_terms_in_title(title, config.get("excluded_title_terms", []))
+    return not senior or is_entry_level_title(title, config.get("entry_level_terms", []))
+
+
 def mandatory_experience_years(text: str) -> int | None:
     matches = re.findall(r"(\d+)\+?\s*(?:-\s*\d+\s*)?years?(?:\s+of)?\s+(?:professional\s+)?experience", text.lower())
     return max(map(int, matches)) if matches else None

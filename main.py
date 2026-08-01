@@ -8,7 +8,13 @@ from pathlib import Path
 
 from job_finder.analysis import fallback_company_profile
 from job_finder.config import load_config, with_overrides
-from job_finder.discovery import as_yaml, discover, merge_into_config, summarize
+from job_finder.discovery import (
+    as_yaml,
+    audit_sources,
+    discover,
+    merge_into_config,
+    summarize,
+)
 from job_finder.models import Job, RunStats, Salary
 from job_finder.normalization import content_hash, job_identity
 from job_finder.pipeline import Pipeline, build_client, resolve_path
@@ -53,6 +59,17 @@ def parser() -> argparse.ArgumentParser:
     found.add_argument("--etf", help="Limit discovery to one ETF symbol")
     found.add_argument("--limit", type=int, help="Only examine the first N tickers")
     found.add_argument("--no-probe", action="store_true", help="Skip ATS board probing")
+    found.add_argument(
+        "--recheck",
+        action="store_true",
+        help="Re-probe companies already in the config instead of skipping them",
+    )
+    found.add_argument(
+        "--audit",
+        action="store_true",
+        help="Re-check existing entries against the current identity rules and disable "
+        "any that fail. Makes no network requests.",
+    )
     found.add_argument(
         "--write", action="store_true", help="Merge new companies into the config file"
     )
@@ -173,12 +190,45 @@ def render_from_history(config: dict, args: argparse.Namespace, filters: dict) -
     return 0
 
 
+def audit_existing_sources(config_path: str) -> int:
+    """Re-check written entries against the current identity rules, offline."""
+    import yaml
+
+    path = Path(config_path)
+    document = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    sources = document.get("company_sources") or []
+    problems = audit_sources(sources)
+    if not problems:
+        print(f"All {len(sources)} entries satisfy the current identity rules.")
+        return 0
+    for source, reason in problems:
+        was_enabled = source.get("enabled")
+        source["enabled"] = False
+        source["confirm_before_enabling"] = reason
+        state = "disabled" if was_enabled else "already disabled"
+        print(f"  {source.get('ticker', '?'):6} {source.get('company', '?')[:38]:38} {state}: {reason}")
+    path.write_text(yaml.safe_dump(document, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    print(f"\n{len(problems)} entr{'y' if len(problems) == 1 else 'ies'} disabled in {config_path}.")
+    return 0
+
+
 def run_discovery(config: dict, args: argparse.Namespace) -> int:
     """Turn current ETF holdings into candidate company_sources entries."""
+    if args.audit:
+        return audit_existing_sources(args.config)
     symbols = [args.etf] if args.etf else list(config.get("etfs", []))
     client = build_client(config)
+    known = set()
+    if not args.recheck:
+        known = {
+            str(item.get("ticker", "")).upper()
+            for item in config.get("company_sources", [])
+            if item.get("ticker")
+        }
+        if known:
+            print(f"Skipping {len(known)} companies already in {args.config}; --recheck re-probes them.")
     candidates, errors = discover(
-        symbols, client, config, limit=args.limit, probe=not args.no_probe
+        symbols, client, config, limit=args.limit, probe=not args.no_probe, known_tickers=known
     )
     for error in errors:
         print(f"ERROR {error}")

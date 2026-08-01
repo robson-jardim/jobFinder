@@ -12,7 +12,16 @@ from job_finder.collectors.etf_holdings import (
 )
 from job_finder.collectors.http import HttpClient, RobotsDisallowed
 from job_finder.collectors.workday import parse_response as workday_response
-from job_finder.discovery import Candidate, board_slugs, flag_ambiguous_tokens, names_match
+from job_finder.discovery import (
+    GENERIC_SLUGS,
+    Candidate,
+    audit_sources,
+    board_slugs,
+    distinctive,
+    flag_ambiguous_tokens,
+    names_match,
+    slug_words,
+)
 from job_finder.research.sec import recent_filings, user_agent
 
 ARK_CSV = """date,fund,company,ticker,cusip,shares,market value ($),weight (%)
@@ -67,9 +76,17 @@ def test_holdings_source_prefers_environment_override(monkeypatch):
     assert source_for("GRID", {"etf_holdings": {"GRID": "/tmp/other.csv"}})["url"] == "/tmp/other.csv"
 
 
-def test_grid_has_no_default_source_and_is_reported_rather_than_scraped():
-    """First Trust publishes GRID holdings only as HTML; the spec rules scraping out."""
+def test_symbols_without_a_structured_source_are_reported_rather_than_scraped():
+    """First Trust (GRID) publishes only HTML; Invesco (TAN) 406s non-browser clients."""
     assert source_for("GRID")["url"] == ""
+    assert source_for("TAN")["url"] == ""
+    assert source_for("UNKNOWN_SYMBOL")["url"] == ""
+
+
+def test_spy_resolves_through_a_same_index_structured_source():
+    source = source_for("SPY")
+    assert source["format"] == "vanguard"
+    assert "VOO" in source["url"]
 
 
 WORKDAY_POSTINGS = [
@@ -114,6 +131,49 @@ def test_board_slugs_strip_corporate_suffixes():
     assert board_slugs("Inc.") == []
 
 
+def test_descriptive_words_are_kept_when_building_slugs():
+    """Stripping them turned 'American International Group' into 'american',
+    which is a real but unrelated Workday tenant."""
+    slugs = board_slugs("American International Group, Inc.")
+    assert "americaninternationalgroup" in slugs
+    assert "american" not in slugs
+    assert "internationalbusinessmachines" in board_slugs("International Business Machines Corp")
+
+
+def test_initialisms_are_rejected_but_genuine_short_tenants_survive():
+    """'ch' from 'C. H. Robinson' is Honda Canada's tenant; 'kla' really is KLA's."""
+    assert not distinctive("ch", slug_words("C. H. Robinson Worldwide, Inc."))
+    assert not distinctive("ge", slug_words("G E Company"))
+    assert distinctive("kla", slug_words("Kla Corp"))
+    assert distinctive("intel", slug_words("Intel Corp"))
+    assert distinctive("chrobinsonworldwide", slug_words("C. H. Robinson Worldwide, Inc."))
+
+
+def test_audit_flags_already_written_entries_that_break_the_rules():
+    sources = [
+        {"company": "C. H. Robinson Worldwide, Inc.", "tenant": "ch", "enabled": True},
+        {"company": "American International Group, Inc.", "tenant": "american", "enabled": True},
+        {"company": "Kla Corp", "tenant": "kla", "enabled": True},
+        {"company": "Datadog, Inc.", "board_token": "datadog", "enabled": True},
+        {"company": "No Board Yet", "enabled": False},
+    ]
+    flagged = audit_sources(sources)
+    assert [item[0]["company"] for item in flagged] == [
+        "C. H. Robinson Worldwide, Inc.",
+        "American International Group, Inc.",
+    ]
+    assert "cannot identify" in flagged[0][1]
+
+
+def test_generic_single_word_slugs_are_rejected():
+    for name in ("American International Group, Inc.", "National Fuel Gas Co",
+                 "Air Products & Chemicals, Inc.", "Space Exploration Technologies Corp"):
+        assert not any(slug in GENERIC_SLUGS for slug in board_slugs(name)), name
+    # Distinctive single-word names are still probed.
+    assert "intel" in board_slugs("Intel Corp")
+    assert "micron" in board_slugs("Micron Technology Inc")
+
+
 def test_board_name_must_identify_the_registrant():
     """A bare first-word slug lands on someone else's board more often than not."""
     assert names_match("Kodiak", "Kodiak AI, Inc.")
@@ -124,6 +184,10 @@ def test_board_name_must_identify_the_registrant():
     assert not names_match("Sonja Inc.", "New Fortress Energy Inc.")
     assert not names_match("Space Programs", "Space Exploration Technologies Corp")
     assert not names_match("", "Anything Inc.")
+    # Containment alone let a gaming company's board claim Super Micro Computer.
+    assert not names_match("Super Technologies", "Super Micro Computer, Inc.")
+    # A name covering at least half the identity is still accepted.
+    assert names_match("Rockwell", "Rockwell Automation, Inc")
 
 
 def test_ambiguous_board_token_disables_both_claimants():
@@ -139,6 +203,34 @@ def test_ambiguous_board_token_disables_both_claimants():
     assert flagged[0].verified is False and flagged[1].verified is False
     assert "more than one company" in flagged[0].note
     assert flagged[2].verified is True
+
+
+def test_known_tickers_are_skipped_so_adding_an_etf_is_cheap(monkeypatch):
+    from job_finder import discovery
+
+    monkeypatch.setattr(
+        discovery, "collect_holdings",
+        lambda symbols, client, config: (
+            [discovery_holding("SPY", "Apple Inc.", "AAPL"),
+             discovery_holding("SPY", "Nvidia Corp", "NVDA")],
+            [],
+        ),
+    )
+    probed = []
+    monkeypatch.setattr(discovery.sec, "client_for", lambda config, template: template)
+    monkeypatch.setattr(discovery.sec, "ticker_map", lambda client: {})
+    monkeypatch.setattr(discovery, "probe_board",
+                        lambda company, client: probed.append(company) or ("", "", "", False))
+    monkeypatch.setattr(discovery, "probe_workday", lambda company, client: None)
+
+    candidates, _ = discovery.discover(["SPY"], None, {}, known_tickers={"AAPL"})
+    assert [item.ticker for item in candidates] == ["NVDA"]
+
+
+def discovery_holding(etf, company, ticker):
+    from job_finder.collectors.etf_holdings import Holding
+
+    return Holding(etf=etf, company=company, ticker=ticker)
 
 
 def test_workday_sites_are_read_from_the_tenant_robots_file(monkeypatch):

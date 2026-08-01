@@ -1,8 +1,10 @@
 etfs:
 - QQQ
+- SPY
 - ARKQ
 - VDE
 - GRID
+- TAN
 preferred_states:
 - FL
 - TX
@@ -47,6 +49,7 @@ candidate:
   immediate_sponsorship_required: false
   work_authorization: F-1 OPT with potential STEM OPT extension, subject to eligibility
 search_keywords:
+- engineer
 - electronics engineer
 - electrical engineer
 - hardware engineer
@@ -97,6 +100,10 @@ excluded_title_terms:
 - ii
 - iii
 - iv
+- '2'
+- '3'
+- '4'
+- '5'
 require_electronics_signal: true
 report_output_path: output/job_report.html
 database_path: output/job_finder.sqlite3
@@ -1570,11 +1577,13 @@ company_sources:
   industry: Drilling Oil & Gas Wells
   etfs:
   - VDE
-  enabled: true
+  enabled: false
   everify: unknown
   sponsorship_history: unknown
   ats: greenhouse
   board_token: noble
+  confirm_before_enabling: '''noble'' is a generic word or an initialism, so it cannot
+    identify Noble Corp Plc'
 - company: National Energy Services Reunited Corp.
   ticker: NESR
   headquarters: Houston, TX
@@ -1582,11 +1591,13 @@ company_sources:
   industry: Oil & Gas Field Services, NEC
   etfs:
   - VDE
-  enabled: true
+  enabled: false
   everify: unknown
   sponsorship_history: unknown
   ats: greenhouse
   board_token: national
+  confirm_before_enabling: '''national'' is a generic word or an initialism, so it
+    cannot identify National Energy Services Reunited Corp.'
 - company: Nextdecade Corp
   ticker: NEXT
   headquarters: Houston, TX
@@ -1609,8 +1620,8 @@ company_sources:
   sponsorship_history: unknown
   ats: greenhouse
   board_token: new
-  confirm_before_enabling: Board 'new' does not confirm it belongs to this company
-    (it calls itself 'Sonja Inc.  ')
+  confirm_before_enabling: '''new'' is a generic word or an initialism, so it cannot
+    identify New Fortress Energy Inc.'
 - company: Netflix Inc
   ticker: NFLX
   headquarters: Los Gatos, CA
@@ -1986,11 +1997,13 @@ company_sources:
   industry: Crude Petroleum & Natural Gas
   etfs:
   - VDE
-  enabled: true
+  enabled: false
   everify: unknown
   sponsorship_history: unknown
   ats: greenhouse
   board_token: range
+  confirm_before_enabling: '''range'' is a generic word or an initialism, so it cannot
+    identify Range Resources Corp'
 - company: Starbucks Corp
   ticker: SBUX
   headquarters: Seattle, WA
@@ -2085,8 +2098,8 @@ company_sources:
   sponsorship_history: unknown
   ats: greenhouse
   board_token: space
-  confirm_before_enabling: Board 'space' does not confirm it belongs to this company
-    (it calls itself 'Space Programs')
+  confirm_before_enabling: '''space'' is a generic word or an initialism, so it cannot
+    identify Space Exploration Technologies Corp'
 - company: Strata Critical Medical, Inc.
   ticker: SRTA
   headquarters: New York, NY
@@ -2442,4 +2455,4082 @@ company_sources:
   tenant: xcelenergy
   site: External
   host: wd1
+  search_text: engineer
+- company: Agilent Technologies, Inc.
+  ticker: A
+  headquarters: Santa Clara, CA
+  us_headquartered: true
+  industry: Laboratory Analytical Instruments
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Abbvie Inc.
+  ticker: ABBV
+  headquarters: North Chicago, IL
+  us_headquartered: true
+  industry: Pharmaceutical Preparations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Abbott Laboratories
+  ticker: ABT
+  headquarters: Abbott Park, IL
+  us_headquartered: true
+  industry: Pharmaceutical Preparations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Archer-Daniels-Midland Co
+  ticker: ADM
+  headquarters: Chicago, IL
+  us_headquartered: true
+  industry: Fats & Oils
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: archer
+  confirm_before_enabling: Board 'archer' does not confirm it belongs to this company
+    (it calls itself 'Archer Veterinary Clinic')
+- company: Ameren Corp
+  ticker: AEE
+  headquarters: St Louis, MO
+  us_headquartered: true
+  industry: Electric & Other Services Combined
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: ameren
+  site: External
+  host: wd1
+  search_text: engineer
+- company: Aes Corp
+  ticker: AES
+  headquarters: Arlington, VA
+  us_headquartered: true
+  industry: Cogeneration Services & Small Power Producers
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: aes
+  site: AES_US
+  host: wd1
+  search_text: engineer
+- company: Aflac Inc
+  ticker: AFL
+  headquarters: Columbus, GA
+  us_headquartered: true
+  industry: Accident & Health Insurance
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: American International Group, Inc.
+  ticker: AIG
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Fire, Marine & Casualty Insurance
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Assurant, Inc.
+  ticker: AIZ
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Insurance Carriers, NEC
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: assurant
+  site: Assurant_Careers
+  host: wd1
+  search_text: engineer
+- company: Arthur J. Gallagher & Co.
+  ticker: AJG
+  headquarters: Rolling Meadows, IL
+  us_headquartered: true
+  industry: Insurance Agents, Brokers & Service
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Akamai Technologies Inc
+  ticker: AKAM
+  headquarters: Cambridge, MA
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Albemarle Corp
+  ticker: ALB
+  headquarters: Charlotte, NC
+  us_headquartered: true
+  industry: Plastic Materials, Synth Resins & Nonvulcan Elastomers
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: albemarle
+  site: External
+  host: wd5
+  search_text: engineer
+- company: Align Technology Inc
+  ticker: ALGN
+  headquarters: Tempe, AZ
+  us_headquartered: true
+  industry: Orthopedic, Prosthetic & Surgical Appliances & Supplies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: align
+  confirm_before_enabling: Board 'align' does not confirm it belongs to this company
+    (it calls itself 'A-LIGN External')
+- company: Allstate Corp
+  ticker: ALL
+  headquarters: Northbrook, IL
+  us_headquartered: true
+  industry: Fire, Marine & Casualty Insurance
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: allstate
+  site: Agent
+  host: wd5
+  search_text: engineer
+- company: Ametek Inc/
+  ticker: AME
+  headquarters: Berwyn, PA
+  us_headquartered: true
+  industry: Industrial Instruments For Measurement, Display, and Control
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Ameriprise Financial Inc
+  ticker: AMP
+  headquarters: Minneapolis, MN
+  us_headquartered: true
+  industry: Investment Advice
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: American Tower Corp /Ma/
+  ticker: AMT
+  headquarters: Boston, MA
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Arista Networks, Inc.
+  ticker: ANET
+  headquarters: Santa Clara, CA
+  us_headquartered: true
+  industry: Computer Communications Equipment
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Smith A O Corp
+  ticker: AOS
+  headquarters: Milwaukee, WI
+  us_headquartered: true
+  industry: Household Appliances
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Air Products & Chemicals, Inc.
+  ticker: APD
+  headquarters: Allentown, PA
+  us_headquartered: true
+  industry: Industrial Inorganic Chemicals
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: airproducts
+  site: AP0001
+  host: wd5
+  search_text: engineer
+- company: Amphenol Corp /De/
+  ticker: APH
+  headquarters: Wallingford, CT
+  us_headquartered: true
+  industry: Electronic Connectors
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Apollo Global Management, Inc.
+  ticker: APO
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Investment Advice
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Alexandria Real Estate Equities, Inc.
+  ticker: ARE
+  headquarters: Pasadena, CA
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Ares Management Corp
+  ticker: ARES
+  headquarters: Los Angeles, CA
+  us_headquartered: true
+  industry: Investment Advice
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Atmos Energy Corp
+  ticker: ATO
+  headquarters: Dallas, TX
+  us_headquartered: true
+  industry: Natural Gas Distribution
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Avalonbay Communities Inc
+  ticker: AVB
+  headquarters: Arlington, VA
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Avery Dennison Corp
+  ticker: AVY
+  headquarters: Mentor, OH
+  us_headquartered: true
+  industry: Converted Paper & Paperboard Prods (No Contaners/Boxes)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: American Water Works Company, Inc.
+  ticker: AWK
+  headquarters: Camden, NJ
+  us_headquartered: true
+  industry: Water Supply
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: American Express Co
+  ticker: AXP
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Finance Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Autozone Inc
+  ticker: AZO
+  headquarters: Memphis, TN
+  us_headquartered: true
+  industry: Retail-Auto & Home Supply Stores
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Boeing Co
+  ticker: BA
+  headquarters: Arlington, VA
+  us_headquartered: true
+  industry: Aircraft
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: boeing
+  site: SWE
+  host: wd1
+  search_text: engineer
+- company: Bank Of America Corp /De/
+  ticker: BAC
+  headquarters: Charlotte, NC
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Ball Corp
+  ticker: BALL
+  headquarters: Westminster, CO
+  us_headquartered: true
+  industry: Metal Cans
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Baxter International Inc
+  ticker: BAX
+  headquarters: Deerfield, IL
+  us_headquartered: true
+  industry: Surgical & Medical Instruments & Apparatus
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Best Buy Co Inc
+  ticker: BBY
+  headquarters: Richfield, MN
+  us_headquartered: true
+  industry: Retail-Radio, Tv & Consumer Electronics Stores
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Becton Dickinson & Co
+  ticker: BDX
+  headquarters: Franklin Lakes, NJ
+  us_headquartered: true
+  industry: Surgical & Medical Instruments & Apparatus
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Franklin Resources Inc
+  ticker: BEN
+  headquarters: San Mateo, CA
+  us_headquartered: true
+  industry: Investment Advice
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Biogen Inc.
+  ticker: BIIB
+  headquarters: Cambridge, MA
+  us_headquartered: true
+  industry: Biological Products, (No Diagnostic Substances)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Builders Firstsource, Inc.
+  ticker: BLDR
+  headquarters: Irving, TX
+  us_headquartered: true
+  industry: Retail-Lumber & Other Building Materials Dealers
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Blackrock, Inc.
+  ticker: BLK
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Security Brokers, Dealers & Flotation Companies
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: blackrock
+  site: BlackRock_Professional
+  host: wd1
+  search_text: engineer
+- company: Bristol Myers Squibb Co
+  ticker: BMY
+  headquarters: Princeton, NJ
+  us_headquartered: true
+  industry: Pharmaceutical Preparations
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: bristolmyerssquibb
+  site: BMS
+  host: wd5
+  search_text: engineer
+- company: Bank Of New York Mellon Corp
+  ticker: BNY
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: State Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Broadridge Financial Solutions, Inc.
+  ticker: BR
+  headquarters: Lake Success, NY
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Brown & Brown, Inc.
+  ticker: BRO
+  headquarters: Daytona Beach, FL
+  us_headquartered: true
+  industry: Insurance Agents, Brokers & Service
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Boston Scientific Corp
+  ticker: BSX
+  headquarters: Marlborough, MA
+  us_headquartered: true
+  industry: Surgical & Medical Instruments & Apparatus
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Blackstone Inc.
+  ticker: BX
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Investment Advice
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: blackstone
+  site: Blackstone_Campus_Careers
+  host: wd1
+  search_text: engineer
+- company: Bxp, Inc.
+  ticker: BXP
+  headquarters: Boston, MA
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Citigroup Inc
+  ticker: C
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Cardinal Health Inc
+  ticker: CAH
+  headquarters: Dublin, OH
+  us_headquartered: true
+  industry: Wholesale-Drugs, Proprietaries & Druggists' Sundries
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: cardinalhealth
+  site: EXT
+  host: wd1
+  search_text: engineer
+- company: Carrier Global Corp
+  ticker: CARR
+  headquarters: Palm Beach Gardens, FL
+  us_headquartered: true
+  industry: Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Caseys General Stores Inc
+  ticker: CASY
+  headquarters: Ankeny, IA
+  us_headquartered: true
+  industry: Retail-Auto Dealers & Gasoline Stations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Cboe Global Markets, Inc.
+  ticker: CBOE
+  headquarters: Chicago, IL
+  us_headquartered: true
+  industry: Security & Commodity Brokers, Dealers, Exchanges & Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Cbre Group, Inc.
+  ticker: CBRE
+  headquarters: Dallas, TX
+  us_headquartered: true
+  industry: Real Estate
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Crown Castle Inc.
+  ticker: CCI
+  headquarters: Houston, TX
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Carnival Corp Ltd.
+  ticker: CCL
+  headquarters: Miami, FL
+  us_headquartered: true
+  industry: Water Transportation
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Cdw Corp
+  ticker: CDW
+  headquarters: Vernon Hills, IL
+  us_headquartered: true
+  industry: Retail-Catalog & Mail-Order Houses
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: cdw
+  site: Careers
+  host: wd5
+  search_text: engineer
+- company: Cf Industries Holdings, Inc.
+  ticker: CF
+  headquarters: Northbrook, IL
+  us_headquartered: true
+  industry: Agricultural Chemicals
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: cfindustries
+  site: careers
+  host: wd1
+  search_text: engineer
+- company: Citizens Financial Group Inc/Ri
+  ticker: CFG
+  headquarters: Providence, RI
+  us_headquartered: true
+  industry: State Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Church & Dwight Co Inc /De/
+  ticker: CHD
+  headquarters: Ewing, NJ
+  us_headquartered: true
+  industry: Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: churchdwight
+  site: chdcareers
+  host: wd1
+  search_text: engineer
+- company: C. H. Robinson Worldwide, Inc.
+  ticker: CHRW
+  headquarters: Eden Prairie, MN
+  us_headquartered: true
+  industry: Arrangement of  Transportation of  Freight & Cargo
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: ch
+  site: Honda_Canada
+  host: wd3
+  search_text: engineer
+  confirm_before_enabling: '''ch'' is a generic word or an initialism, so it cannot
+    identify C. H. Robinson Worldwide, Inc.'
+- company: Charter Communications, Inc. /Mo/
+  ticker: CHTR
+  headquarters: Stamford, CT
+  us_headquartered: true
+  industry: Cable & Other Pay Television Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Cigna Group
+  ticker: CI
+  headquarters: Bloomfield, CT
+  us_headquartered: true
+  industry: Hospital & Medical Service Plans
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Ciena Corp
+  ticker: CIEN
+  headquarters: Hanover, MD
+  us_headquartered: true
+  industry: Telephone & Telegraph Apparatus
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: ciena
+  site: Careers
+  host: wd5
+  search_text: engineer
+- company: Cincinnati Financial Corp
+  ticker: CINF
+  headquarters: Fairfield, OH
+  us_headquartered: true
+  industry: Fire, Marine & Casualty Insurance
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Colgate Palmolive Co
+  ticker: CL
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Perfumes, Cosmetics & Other Toilet Preparations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Clorox Co /De/
+  ticker: CLX
+  headquarters: Oakland, CA
+  us_headquartered: true
+  industry: Specialty Cleaning, Polishing and Sanitation Preparations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Cme Group Inc.
+  ticker: CME
+  headquarters: Chicago, IL
+  us_headquartered: true
+  industry: Security & Commodity Brokers, Dealers, Exchanges & Services
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: cmegroup
+  site: cme_careers
+  host: wd1
+  search_text: engineer
+- company: Chipotle Mexican Grill Inc
+  ticker: CMG
+  headquarters: Newport Beach, CA
+  us_headquartered: true
+  industry: Retail-Eating  Places
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Cummins Inc
+  ticker: CMI
+  headquarters: Columbus, IN
+  us_headquartered: true
+  industry: Engines & Turbines
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Cms Energy Corp
+  ticker: CMS
+  headquarters: Jackson, MI
+  us_headquartered: true
+  industry: Electric & Other Services Combined
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Centene Corp
+  ticker: CNC
+  headquarters: St Louis, MO
+  us_headquartered: true
+  industry: Hospital & Medical Service Plans
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: centene
+  site: Centene_External
+  host: wd5
+  search_text: engineer
+- company: Centerpoint Energy Inc
+  ticker: CNP
+  headquarters: Houston, TX
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Capital One Financial Corp
+  ticker: COF
+  headquarters: Mclean, VA
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Coherent Corp.
+  ticker: COHR
+  headquarters: Saxonburg, PA
+  us_headquartered: true
+  industry: Optical Instruments & Lenses
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Coinbase Global, Inc.
+  ticker: COIN
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Finance Services
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: coinbase
+- company: Cooper Companies, Inc.
+  ticker: COO
+  headquarters: San Ramon, CA
+  us_headquartered: true
+  industry: Ophthalmic Goods
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Cencora, Inc.
+  ticker: COR
+  headquarters: Conshohocken, PA
+  us_headquartered: true
+  industry: Wholesale-Drugs, Proprietaries & Druggists' Sundries
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Corpay, Inc.
+  ticker: CPAY
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Camden Property Trust
+  ticker: CPT
+  headquarters: Houston, TX
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Charles River Laboratories International, Inc.
+  ticker: CRL
+  headquarters: Wilmington, MA
+  us_headquartered: true
+  industry: Services-Commercial Physical & Biological Research
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: charles
+- company: Salesforce, Inc.
+  ticker: CRM
+  headquarters: San Francisco, CA
+  us_headquartered: true
+  industry: Services-Prepackaged Software
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Costar Group, Inc.
+  ticker: CSGP
+  headquarters: Arlington, VA
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: costar
+  confirm_before_enabling: Board 'costar' does not confirm it belongs to this company
+    (it calls itself 'Co–Star')
+- company: Cognizant Technology Solutions Corp
+  ticker: CTSH
+  headquarters: Teaneck, NJ
+  us_headquartered: true
+  industry: Services-Computer Programming Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Corteva, Inc.
+  ticker: CTVA
+  headquarters: Indianapolis, IN
+  us_headquartered: true
+  industry: Agricultural Production-Crops
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Carvana Co.
+  ticker: CVNA
+  headquarters: Tempe, AZ
+  us_headquartered: true
+  industry: Retail-Auto Dealers & Gasoline Stations
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: carvana
+- company: Cvs Health Corp
+  ticker: CVS
+  headquarters: Woonsocket, RI
+  us_headquartered: true
+  industry: Retail-Drug Stores and Proprietary Stores
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: cvshealth
+  site: CVS_Health_Careers
+  host: wd1
+  search_text: engineer
+- company: Dominion Energy, Inc
+  ticker: D
+  headquarters: Richmond, VA
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Delta Air Lines, Inc.
+  ticker: DAL
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Air Transportation, Scheduled
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Dupont De Nemours, Inc.
+  ticker: DD
+  headquarters: Wilmington, DE
+  us_headquartered: true
+  industry: Plastic Materials, Synth Resins & Nonvulcan Elastomers
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Deckers Outdoor Corp
+  ticker: DECK
+  headquarters: Goleta, CA
+  us_headquartered: true
+  industry: Rubber & Plastics Footwear
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Dell Technologies Inc.
+  ticker: DELL
+  headquarters: Round Rock, TX
+  us_headquartered: true
+  industry: Electronic Computers
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Dollar General Corp
+  ticker: DG
+  headquarters: Goodlettsville, TN
+  us_headquartered: true
+  industry: Retail-Variety Stores
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Quest Diagnostics Inc
+  ticker: DGX
+  headquarters: Secaucus, NJ
+  us_headquartered: true
+  industry: Services-Medical Laboratories
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Horton D R Inc /De/
+  ticker: DHI
+  headquarters: Arlington, TX
+  us_headquartered: true
+  industry: Operative Builders
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Danaher Corp /De/
+  ticker: DHR
+  headquarters: Washington, DC
+  us_headquartered: true
+  industry: Industrial Instruments For Measurement, Display, and Control
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Walt Disney Co
+  ticker: DIS
+  headquarters: Burbank, CA
+  us_headquartered: true
+  industry: Services-Miscellaneous Amusement & Recreation
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Digital Realty Trust, Inc.
+  ticker: DLR
+  headquarters: Austin, TX
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Dollar Tree, Inc.
+  ticker: DLTR
+  headquarters: Chesapeake, VA
+  us_headquartered: true
+  industry: Retail-Variety Stores
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: dollartree
+  site: dollartreeus
+  host: wd5
+  search_text: engineer
+- company: Healthpeak Properties, Inc.
+  ticker: DOC
+  headquarters: Denver, CO
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Dover Corp
+  ticker: DOV
+  headquarters: Downers Grove, IL
+  us_headquartered: true
+  industry: Construction, Mining & Materials Handling Machinery & Equip
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Dow Inc.
+  ticker: DOW
+  headquarters: Midland, MI
+  us_headquartered: true
+  industry: Plastic Materials, Synth Resins & Nonvulcan Elastomers
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: dow
+  site: ExternalCareers
+  host: wd1
+  search_text: engineer
+- company: Dominos Pizza Inc
+  ticker: DPZ
+  headquarters: Ann Arbor, MI
+  us_headquartered: true
+  industry: Wholesale-Groceries & Related Products
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Darden Restaurants Inc
+  ticker: DRI
+  headquarters: Orlando, FL
+  us_headquartered: true
+  industry: Retail-Eating  Places
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Dte Energy Co
+  ticker: DTE
+  headquarters: Detroit, MI
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Duke Energy Corp
+  ticker: DUK
+  headquarters: Charlotte, NC
+  us_headquartered: true
+  industry: Electric & Other Services Combined
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: dukeenergy
+  site: Search
+  host: wd1
+  search_text: engineer
+- company: Davita Inc.
+  ticker: DVA
+  headquarters: Denver, CO
+  us_headquartered: true
+  industry: Services-Misc Health & Allied Services, NEC
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: davita
+  site: Malaysia
+  host: wd1
+  search_text: engineer
+- company: Ebay Inc
+  ticker: EBAY
+  headquarters: San Jose, CA
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: ebay
+  site: TCGPlayer_External_Career
+  host: wd5
+  search_text: engineer
+- company: Echostar Corp
+  ticker: ECHO
+  headquarters: Englewood, CO
+  us_headquartered: true
+  industry: Communications Services, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Ecolab Inc.
+  ticker: ECL
+  headquarters: Saint Paul, MN
+  us_headquartered: true
+  industry: Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Consolidated Edison Inc
+  ticker: ED
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Electric & Other Services Combined
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Equifax Inc
+  ticker: EFX
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Services-Consumer Credit Reporting, Collection Agencies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Edison International
+  ticker: EIX
+  headquarters: Rosemead, CA
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Estee Lauder Companies Inc
+  ticker: EL
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Perfumes, Cosmetics & Other Toilet Preparations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Elevance Health, Inc.
+  ticker: ELV
+  headquarters: Indianapolis, IN
+  us_headquartered: true
+  industry: Hospital & Medical Service Plans
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: elevancehealth
+  site: ANT
+  host: wd1
+  search_text: engineer
+- company: Emcor Group, Inc.
+  ticker: EME
+  headquarters: Norwalk, CT
+  us_headquartered: true
+  industry: Electrical Work
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Emerson Electric Co
+  ticker: EMR
+  headquarters: St Louis, MO
+  us_headquartered: true
+  industry: Electronic & Other Electrical Equipment (No Computer Equip)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Equinix Inc
+  ticker: EQIX
+  headquarters: Redwood City, CA
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Equity Residential
+  ticker: EQR
+  headquarters: Chicago, IL
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Erie Indemnity Co
+  ticker: ERIE
+  headquarters: Erie, PA
+  us_headquartered: true
+  industry: Insurance Agents, Brokers & Service
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Eversource Energy
+  ticker: ES
+  headquarters: Springfield, MA
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Essex Property Trust, Inc.
+  ticker: ESS
+  headquarters: San Mateo, CA
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Entergy Corp /De/
+  ticker: ETR
+  headquarters: New Orleans, LA
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Evergy, Inc.
+  ticker: EVRG
+  headquarters: Kansas City, MO
+  us_headquartered: true
+  industry: Electric & Other Services Combined
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Edwards Lifesciences Corp
+  ticker: EW
+  headquarters: Irvine, CA
+  us_headquartered: true
+  industry: Orthopedic, Prosthetic & Surgical Appliances & Supplies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Expeditors International Of Washington Inc
+  ticker: EXPD
+  headquarters: Bellevue, WA
+  us_headquartered: true
+  industry: Arrangement of  Transportation of  Freight & Cargo
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Expedia Group, Inc.
+  ticker: EXPE
+  headquarters: Seattle, WA
+  us_headquartered: true
+  industry: Transportation Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Extra Space Storage Inc.
+  ticker: EXR
+  headquarters: Salt Lake City, UT
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: extraspace
+  site: ESS_External
+  host: wd5
+  search_text: engineer
+- company: Ford Motor Co
+  ticker: F
+  headquarters: Dearborn, MI
+  us_headquartered: true
+  industry: Motor Vehicles & Passenger Car Bodies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Freeport-Mcmoran Inc
+  ticker: FCX
+  headquarters: Phoenix, AZ
+  us_headquartered: true
+  industry: Metal Mining
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Factset Research Systems Inc
+  ticker: FDS
+  headquarters: Norwalk, CT
+  us_headquartered: true
+  industry: Services-Computer Programming, Data Processing, Etc.
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Fedex Corp
+  ticker: FDX
+  headquarters: Memphis, TN
+  us_headquartered: true
+  industry: Air Courier Services
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: fedex
+  site: FCC_External
+  host: wd1
+  search_text: engineer
+- company: Fedex Freight Holding Company, Inc.
+  ticker: FDXF
+  headquarters: Memphis, TN
+  us_headquartered: true
+  industry: Air Courier Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Firstenergy Corp
+  ticker: FE
+  headquarters: Akron, OH
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: F5, Inc.
+  ticker: FFIV
+  headquarters: Seattle, WA
+  us_headquartered: true
+  industry: Computer Communications Equipment
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Fair Isaac Corp
+  ticker: FICO
+  headquarters: Bozeman, MT
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Fidelity National Information Services, Inc.
+  ticker: FIS
+  headquarters: Jacksonville, FL
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Fiserv Inc
+  ticker: FISV
+  headquarters: Milwaukee, WI
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: fiserv
+  site: EXT
+  host: wd5
+  search_text: engineer
+- company: Fifth Third Bancorp
+  ticker: FITB
+  headquarters: Cincinnati, OH
+  us_headquartered: true
+  industry: State Commercial Banks
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: fifththird
+  site: 53careers
+  host: wd5
+  search_text: engineer
+- company: Comfort Systems Usa Inc
+  ticker: FIX
+  headquarters: Houston, TX
+  us_headquartered: true
+  industry: Electrical Work
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: comfortsystemsusa
+  site: BCM
+  host: wd1
+  search_text: engineer
+- company: Flex Ltd.
+  ticker: FLEX
+  headquarters: Austin, TX
+  us_headquartered: true
+  industry: Printed Circuit Boards
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: flex
+- company: Fox Corp
+  ticker: FOX
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Television Broadcasting Stations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: fox
+  confirm_before_enabling: Board 'fox' was matched by more than one company, so it
+    cannot identify either. Confirm the correct owner before enabling.
+- company: Fox Corp
+  ticker: FOXA
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Television Broadcasting Stations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: fox
+  confirm_before_enabling: Board 'fox' was matched by more than one company, so it
+    cannot identify either. Confirm the correct owner before enabling.
+- company: Federal Realty Investment Trust
+  ticker: FRT
+  headquarters: North Bethesda, MD
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: First Solar, Inc.
+  ticker: FSLR
+  headquarters: Phoenix, AZ
+  us_headquartered: true
+  industry: Semiconductors & Related Devices
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Fortive Corp
+  ticker: FTV
+  headquarters: Everett, WA
+  us_headquartered: true
+  industry: Industrial Instruments For Measurement, Display, and Control
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: General Dynamics Corp
+  ticker: GD
+  headquarters: Reston, VA
+  us_headquartered: true
+  industry: Ship & Boat Building & Repairing
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Godaddy Inc.
+  ticker: GDDY
+  headquarters: Tempe, AZ
+  us_headquartered: true
+  industry: Services-Computer Integrated Systems Design
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: godaddy
+- company: General Electric Co
+  ticker: GE
+  headquarters: Evendale, OH
+  us_headquartered: true
+  industry: Electronic & Other Electrical Equipment (No Computer Equip)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Gen Digital Inc.
+  ticker: GEN
+  headquarters: Tempe, AZ
+  us_headquartered: true
+  industry: Services-Prepackaged Software
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Ge Vernova Inc.
+  ticker: GEV
+  headquarters: Cambridge, MA
+  us_headquartered: true
+  industry: Electronic & Other Electrical Equipment (No Computer Equip)
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: gevernova
+  site: Vernova_ExternalSite
+  host: wd5
+  search_text: engineer
+- company: General Mills Inc
+  ticker: GIS
+  headquarters: Minneapolis, MN
+  us_headquartered: true
+  industry: Grain Mill Products
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Globe Life Inc.
+  ticker: GL
+  headquarters: Mckinney, TX
+  us_headquartered: true
+  industry: Life Insurance
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: globelife
+  site: AILife-Careers
+  host: wd5
+  search_text: engineer
+- company: Corning Inc /Ny
+  ticker: GLW
+  headquarters: Corning, NY
+  us_headquartered: true
+  industry: Drawing & Insulating of  Nonferrous Wire
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: General Motors Co
+  ticker: GM
+  headquarters: Detroit, MI
+  us_headquartered: true
+  industry: Motor Vehicles & Passenger Car Bodies
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: generalmotors
+  site: Careers_GM
+  host: wd5
+  search_text: engineer
+- company: Generac Holdings Inc.
+  ticker: GNRC
+  headquarters: Waukesha, WI
+  us_headquartered: true
+  industry: Motors & Generators
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: generac
+  site: External
+  host: wd5
+  search_text: engineer
+- company: Genuine Parts Co
+  ticker: GPC
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Wholesale-Motor Vehicle Supplies & New Parts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Global Payments Inc
+  ticker: GPN
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Goldman Sachs Group Inc
+  ticker: GS
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Security Brokers, Dealers & Flotation Companies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: W.W. Grainger, Inc.
+  ticker: GWW
+  headquarters: Lake Forest, IL
+  us_headquartered: true
+  industry: Wholesale-Durable Goods
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: ww
+  site: careers
+  host: wd1
+  search_text: engineer
+  confirm_before_enabling: '''ww'' is a generic word or an initialism, so it cannot
+    identify W.W. Grainger, Inc.'
+- company: Hasbro, Inc.
+  ticker: HAS
+  headquarters: Pawtucket, RI
+  us_headquartered: true
+  industry: Games, Toys & Children's Vehicles (No Dolls & Bicycles)
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: hasbro
+- company: Huntington Bancshares Inc /Md/
+  ticker: HBAN
+  headquarters: Columbus, OH
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Hca Healthcare, Inc.
+  ticker: HCA
+  headquarters: Nashville, TN
+  us_headquartered: true
+  industry: Services-General Medical & Surgical Hospitals, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Home Depot, Inc.
+  ticker: HD
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Retail-Lumber & Other Building Materials Dealers
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Hartford Insurance Group, Inc.
+  ticker: HIG
+  headquarters: Hartford, CT
+  us_headquartered: true
+  industry: Fire, Marine & Casualty Insurance
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Huntington Ingalls Industries, Inc.
+  ticker: HII
+  headquarters: Newport News, VA
+  us_headquartered: true
+  industry: Ship & Boat Building & Repairing
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Hilton Worldwide Holdings Inc.
+  ticker: HLT
+  headquarters: Mclean, VA
+  us_headquartered: true
+  industry: Hotels & Motels
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Robinhood Markets, Inc.
+  ticker: HOOD
+  headquarters: Menlo Park, CA
+  us_headquartered: true
+  industry: Security Brokers, Dealers & Flotation Companies
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: robinhood
+- company: Hewlett Packard Enterprise Co
+  ticker: HPE
+  headquarters: Spring, TX
+  us_headquartered: true
+  industry: Computer & office Equipment
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Hp Inc
+  ticker: HPQ
+  headquarters: Palo Alto, CA
+  us_headquartered: true
+  industry: Computer & office Equipment
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: hp
+  site: ExternalCareerSite
+  host: wd5
+  search_text: engineer
+- company: Hormel Foods Corp /De/
+  ticker: HRL
+  headquarters: Austin, MN
+  us_headquartered: true
+  industry: Meat Packing Plants
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Henry Schein Inc
+  ticker: HSIC
+  headquarters: Melville, NY
+  us_headquartered: true
+  industry: Wholesale-Medical, Dental & Hospital Equipment & Supplies
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: henryschein
+  site: External_Careers
+  host: wd1
+  search_text: engineer
+- company: Host Hotels & Resorts, Inc.
+  ticker: HST
+  headquarters: Bethesda, MD
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: hosthotels
+  site: HostHotels
+  host: wd5
+  search_text: engineer
+- company: Hershey Co
+  ticker: HSY
+  headquarters: Hershey, PA
+  us_headquartered: true
+  industry: Sugar & Confectionery Products
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Hubbell Inc
+  ticker: HUBB
+  headquarters: Shelton, CT
+  us_headquartered: true
+  industry: Electronic Components & Accessories
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Humana Inc
+  ticker: HUM
+  headquarters: Louisville, KY
+  us_headquartered: true
+  industry: Hospital & Medical Service Plans
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: humana
+  site: Humana_External_Career_Site
+  host: wd5
+  search_text: engineer
+- company: Howmet Aerospace Inc.
+  ticker: HWM
+  headquarters: Pittsburgh, PA
+  us_headquartered: true
+  industry: Rolling Drawing & Extruding of  Nonferrous Metals
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Interactive Brokers Group, Inc.
+  ticker: IBKR
+  headquarters: Greenwich, CT
+  us_headquartered: true
+  industry: Security Brokers, Dealers & Flotation Companies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: International Business Machines Corp
+  ticker: IBM
+  headquarters: Armonk, NY
+  us_headquartered: true
+  industry: Computer & office Equipment
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Intercontinental Exchange, Inc.
+  ticker: ICE
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Security & Commodity Brokers, Dealers, Exchanges & Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Idex Corp /De/
+  ticker: IEX
+  headquarters: Northbrook, IL
+  us_headquartered: true
+  industry: Pumps & Pumping Equipment
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: International Flavors & Fragrances Inc
+  ticker: IFF
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Industrial Organic Chemicals
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Incyte Corp
+  ticker: INCY
+  headquarters: Wilmington, DE
+  us_headquartered: true
+  industry: Services-Commercial Physical & Biological Research
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Invitation Homes Inc.
+  ticker: INVH
+  headquarters: Dallas, TX
+  us_headquartered: true
+  industry: Real Estate Operators (No Developers) & Lessors
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: International Paper Co /New/
+  ticker: IP
+  headquarters: Memphis, TN
+  us_headquartered: true
+  industry: Paper Mills
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Iqvia Holdings Inc.
+  ticker: IQV
+  headquarters: Durham, NC
+  us_headquartered: true
+  industry: Services-Commercial Physical & Biological Research
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: iqvia
+  site: IQVIA
+  host: wd1
+  search_text: engineer
+- company: Ingersoll Rand Inc.
+  ticker: IR
+  headquarters: Davidson, NC
+  us_headquartered: true
+  industry: General Industrial Machinery & Equipment
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Iron Mountain Inc
+  ticker: IRM
+  headquarters: Portsmouth, NH
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: ironmountain
+  site: iron-mountain-jobs
+  host: wd5
+  search_text: engineer
+- company: Gartner Inc
+  ticker: IT
+  headquarters: Stamford, CT
+  us_headquartered: true
+  industry: Services-Management Services
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: gartner
+  site: EXT
+  host: wd5
+  search_text: engineer
+- company: Illinois Tool Works Inc
+  ticker: ITW
+  headquarters: Glenview, IL
+  us_headquartered: true
+  industry: General Industrial Machinery & Equipment
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Invesco Ltd.
+  ticker: IVZ
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Investment Advice
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: invesco
+  site: IVZ
+  host: wd1
+  search_text: engineer
+- company: Jacobs Solutions Inc.
+  ticker: J
+  headquarters: Dallas, TX
+  us_headquartered: true
+  industry: Heavy Construction Other Than Bldg Const - Contractors
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Hunt J B Transport Services Inc
+  ticker: JBHT
+  headquarters: Lowell, AR
+  us_headquartered: true
+  industry: Trucking (No Local)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Jabil Inc
+  ticker: JBL
+  headquarters: St Petersburg, FL
+  us_headquartered: true
+  industry: Printed Circuit Boards
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: jabil
+  site: Jabil_Careers
+  host: wd5
+  search_text: engineer
+- company: Jack Henry & Associates Inc
+  ticker: JKHY
+  headquarters: Monett, MO
+  us_headquartered: true
+  industry: Services-Computer Integrated Systems Design
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Johnson & Johnson
+  ticker: JNJ
+  headquarters: New Brunswick, NJ
+  us_headquartered: true
+  industry: Pharmaceutical Preparations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Jpmorgan Chase & Co
+  ticker: JPM
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Keycorp /New/
+  ticker: KEY
+  headquarters: Cleveland, OH
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Keysight Technologies, Inc.
+  ticker: KEYS
+  headquarters: Santa Rosa, CA
+  us_headquartered: true
+  industry: Industrial Instruments For Measurement, Display, and Control
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Kimco Realty Corp
+  ticker: KIM
+  headquarters: Jericho, NY
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Kkr & Co. Inc.
+  ticker: KKR
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Investment Advice
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Kimberly Clark Corp
+  ticker: KMB
+  headquarters: Irving, TX
+  us_headquartered: true
+  industry: Converted Paper & Paperboard Prods (No Contaners/Boxes)
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: kimberlyclark
+  site: Arbex
+  host: wd1
+  search_text: engineer
+- company: Coca Cola Co
+  ticker: KO
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Beverages
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Kroger Co
+  ticker: KR
+  headquarters: Cincinnati, OH
+  us_headquartered: true
+  industry: Retail-Grocery Stores
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Kenvue Inc.
+  ticker: KVUE
+  headquarters: Summit, NJ
+  us_headquartered: true
+  industry: Perfumes, Cosmetics & Other Toilet Preparations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Loews Corp
+  ticker: L
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Fire, Marine & Casualty Insurance
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Leidos Holdings, Inc.
+  ticker: LDOS
+  headquarters: Reston, VA
+  us_headquartered: true
+  industry: Services-Computer Integrated Systems Design
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: leidos
+  site: External
+  host: wd5
+  search_text: engineer
+- company: Lennar Corp /New/
+  ticker: LEN
+  headquarters: Miami, FL
+  us_headquartered: true
+  industry: General Bldg Contractors - Residential Bldgs
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Labcorp Holdings Inc.
+  ticker: LH
+  headquarters: Burlington, NC
+  us_headquartered: true
+  industry: Services-Medical Laboratories
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: labcorp
+  site: External
+  host: wd1
+  search_text: engineer
+- company: Lennox International Inc
+  ticker: LII
+  headquarters: Richardson, TX
+  us_headquartered: true
+  industry: Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Eli Lilly & Co
+  ticker: LLY
+  headquarters: Indianapolis, IN
+  us_headquartered: true
+  industry: Pharmaceutical Preparations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Lockheed Martin Corp
+  ticker: LMT
+  headquarters: Bethesda, MD
+  us_headquartered: true
+  industry: Guided Missiles & Space Vehicles & Parts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Alliant Energy Corp
+  ticker: LNT
+  headquarters: Madison, WI
+  us_headquartered: true
+  industry: Electric & Other Services Combined
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: alliantenergy
+  site: alliant
+  host: wd1
+  search_text: engineer
+- company: Lowes Companies Inc
+  ticker: LOW
+  headquarters: Mooresville, NC
+  us_headquartered: true
+  industry: Retail-Lumber & Other Building Materials Dealers
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Southwest Airlines Co
+  ticker: LUV
+  headquarters: Dallas, TX
+  us_headquartered: true
+  industry: Air Transportation, Scheduled
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Las Vegas Sands Corp
+  ticker: LVS
+  headquarters: Las Vegas, NV
+  us_headquartered: true
+  industry: Hotels & Motels
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Lyondellbasell Industries N.V.
+  ticker: LYB
+  headquarters: Houston, TX
+  us_headquartered: true
+  industry: Industrial Organic Chemicals
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Live Nation Entertainment, Inc.
+  ticker: LYV
+  headquarters: Beverly Hills, CA
+  us_headquartered: true
+  industry: Services-Amusement & Recreation Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Mastercard Inc
+  ticker: MA
+  headquarters: Purchase, NY
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: mastercard
+  site: Campus
+  host: wd1
+  search_text: engineer
+- company: Mid America Apartment Communities Inc.
+  ticker: MAA
+  headquarters: Germantown, TN
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Masco Corp /De/
+  ticker: MAS
+  headquarters: Livonia, MI
+  us_headquartered: true
+  industry: Heating Equip, Except Elec & Warm Air; & Plumbing Fixtures
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Mcdonalds Corp
+  ticker: MCD
+  headquarters: Chicago, IL
+  us_headquartered: true
+  industry: Retail-Eating  Places
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Mckesson Corp
+  ticker: MCK
+  headquarters: Irving, TX
+  us_headquartered: true
+  industry: Wholesale-Drugs, Proprietaries & Druggists' Sundries
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: mckesson
+  site: rxsscareers
+  host: wd3
+  search_text: engineer
+- company: Moodys Corp /De/
+  ticker: MCO
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Services-Consumer Credit Reporting, Collection Agencies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Metlife Inc
+  ticker: MET
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Life Insurance
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: lever
+  board_token: metlife
+- company: Mgm Resorts International
+  ticker: MGM
+  headquarters: Las Vegas, NV
+  us_headquartered: true
+  industry: Hotels & Motels
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Mccormick & Co Inc
+  ticker: MKC
+  headquarters: Hunt Valley, MD
+  us_headquartered: true
+  industry: Miscellaneous Food Preparations & Kindred Products
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Martin Marietta Materials Inc
+  ticker: MLM
+  headquarters: Raleigh, NC
+  us_headquartered: true
+  industry: Mining & Quarrying of  Nonmetallic Minerals (No Fuels)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: 3M Co
+  ticker: MMM
+  headquarters: St Paul, MN
+  us_headquartered: true
+  industry: Surgical & Medical Instruments & Apparatus
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: 3m
+  site: Search
+  host: wd1
+  search_text: engineer
+- company: Altria Group, Inc.
+  ticker: MO
+  headquarters: Richmond, VA
+  us_headquartered: true
+  industry: Cigarettes
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Mosaic Co
+  ticker: MOS
+  headquarters: Tampa, FL
+  us_headquartered: true
+  industry: Agricultural Chemicals
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: mosaic
+  site: mosaic
+  host: wd5
+  search_text: engineer
+- company: Merck & Co., Inc.
+  ticker: MRK
+  headquarters: Rahway, NJ
+  us_headquartered: true
+  industry: Pharmaceutical Preparations
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Moderna, Inc.
+  ticker: MRNA
+  headquarters: Cambridge, MA
+  us_headquartered: true
+  industry: Biological Products, (No Diagnostic Substances)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Marsh & Mclennan Companies, Inc.
+  ticker: MRSH
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Insurance Agents, Brokers & Service
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Morgan Stanley
+  ticker: MS
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Security Brokers, Dealers & Flotation Companies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Msci Inc.
+  ticker: MSCI
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Motorola Solutions, Inc.
+  ticker: MSI
+  headquarters: Chicago, IL
+  us_headquartered: true
+  industry: Radio & Tv Broadcasting & Communications Equipment
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: motorolasolutions
+  site: Careers
+  host: wd5
+  search_text: engineer
+- company: M&T Bank Corp
+  ticker: MTB
+  headquarters: Buffalo, NY
+  us_headquartered: true
+  industry: State Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Mettler Toledo International Inc/
+  ticker: MTD
+  headquarters: Columbus, OH
+  us_headquartered: true
+  industry: Laboratory Analytical Instruments
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Norwegian Cruise Line Holdings Ltd.
+  ticker: NCLH
+  headquarters: Miami, FL
+  us_headquartered: true
+  industry: Water Transportation
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Nasdaq, Inc.
+  ticker: NDAQ
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Security & Commodity Brokers, Dealers, Exchanges & Services
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: nasdaq
+  site: Global_External_Site
+  host: wd1
+  search_text: engineer
+- company: Nordson Corp
+  ticker: NDSN
+  headquarters: Westlake, OH
+  us_headquartered: true
+  industry: General Industrial Machinery & Equipment, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Nextera Energy Inc
+  ticker: NEE
+  headquarters: Juno Beach, FL
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Newmont Corp /De/
+  ticker: NEM
+  headquarters: Denver, CO
+  us_headquartered: true
+  industry: Gold and Silver Ores
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Nisource Inc.
+  ticker: NI
+  headquarters: Merrillville, IN
+  us_headquartered: true
+  industry: Electric & Other Services Combined
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: nisource
+  site: NiSource
+  host: wd1
+  search_text: engineer
+- company: Nike, Inc.
+  ticker: NKE
+  headquarters: Beaverton, OR
+  us_headquartered: true
+  industry: Rubber & Plastics Footwear
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Northrop Grumman Corp /De/
+  ticker: NOC
+  headquarters: Falls Church, VA
+  us_headquartered: true
+  industry: Search, Detection, Navigation, Guidance, Aeronautical Sys
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Servicenow, Inc.
+  ticker: NOW
+  headquarters: Santa Clara, CA
+  us_headquartered: true
+  industry: Services-Prepackaged Software
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Nrg Energy, Inc.
+  ticker: NRG
+  headquarters: Houston, TX
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Norfolk Southern Corp
+  ticker: NSC
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Railroads, Line-Haul Operating
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Netapp, Inc.
+  ticker: NTAP
+  headquarters: San Jose, CA
+  us_headquartered: true
+  industry: Computer Storage Devices
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Northern Trust Corp
+  ticker: NTRS
+  headquarters: Chicago, IL
+  us_headquartered: true
+  industry: State Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Nucor Corp
+  ticker: NUE
+  headquarters: Charlotte, NC
+  us_headquartered: true
+  industry: Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Nvr Inc
+  ticker: NVR
+  headquarters: Reston, VA
+  us_headquartered: true
+  industry: Operative Builders
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: News Corp
+  ticker: NWSA
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: 'Newspapers: Publishing or  Publishing & Printing'
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Realty Income Corp
+  ticker: O
+  headquarters: San Diego, CA
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Omnicom Group Inc.
+  ticker: OMC
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Services-Advertising Agencies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: On Semiconductor Corp
+  ticker: 'ON'
+  headquarters: Scottsdale, AZ
+  us_headquartered: true
+  industry: Semiconductors & Related Devices
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Oracle Corp
+  ticker: ORCL
+  headquarters: Austin, TX
+  us_headquartered: true
+  industry: Services-Prepackaged Software
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Otis Worldwide Corp
+  ticker: OTIS
+  headquarters: Farmington, CT
+  us_headquartered: true
+  industry: Electronic & Other Electrical Equipment (No Computer Equip)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Pg&E Corp
+  ticker: PCG
+  headquarters: Oakland, CA
+  us_headquartered: true
+  industry: Electric & Other Services Combined
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Public Service Enterprise Group Inc
+  ticker: PEG
+  headquarters: Newark, NJ
+  us_headquartered: true
+  industry: Electric & Other Services Combined
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Pfizer Inc
+  ticker: PFE
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Pharmaceutical Preparations
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: pfizer
+  site: PfizerCareers
+  host: wd1
+  search_text: engineer
+- company: Principal Financial Group Inc
+  ticker: PFG
+  headquarters: Des Moines, IA
+  us_headquartered: true
+  industry: Accident & Health Insurance
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Procter & Gamble Co
+  ticker: PG
+  headquarters: Cincinnati, OH
+  us_headquartered: true
+  industry: Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Progressive Corp/Oh/
+  ticker: PGR
+  headquarters: Mayfield Village, OH
+  us_headquartered: true
+  industry: Fire, Marine & Casualty Insurance
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Parker-Hannifin Corp
+  ticker: PH
+  headquarters: Cleveland, OH
+  us_headquartered: true
+  industry: Miscellaneous Fabricated Metal Products
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Pultegroup Inc/Mi/
+  ticker: PHM
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Operative Builders
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Packaging Corp Of America
+  ticker: PKG
+  headquarters: Lake Forest, IL
+  us_headquartered: true
+  industry: Paperboard Containers & Boxes
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Prologis, Inc.
+  ticker: PLD
+  headquarters: San Francisco, CA
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: prologis
+  site: Broadbean_CareerSite
+  host: wd5
+  search_text: engineer
+- company: Philip Morris International Inc.
+  ticker: PM
+  headquarters: Stamford, CT
+  us_headquartered: true
+  industry: Cigarettes
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Pnc Financial Services Group, Inc.
+  ticker: PNC
+  headquarters: Pittsburgh, PA
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Pinnacle West Capital Corp
+  ticker: PNW
+  headquarters: Phoenix, AZ
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Insulet Corp
+  ticker: PODD
+  headquarters: Acton, MA
+  us_headquartered: true
+  industry: Surgical & Medical Instruments & Apparatus
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: insulet
+  site: insuletcareers
+  host: wd5
+  search_text: engineer
+- company: Ppg Industries Inc
+  ticker: PPG
+  headquarters: Pittsburgh, PA
+  us_headquartered: true
+  industry: Paints, Varnishes, Lacquers, Enamels & Allied Prods
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Ppl Corp
+  ticker: PPL
+  headquarters: Allentown, PA
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Prudential Financial Inc
+  ticker: PRU
+  headquarters: Newark, NJ
+  us_headquartered: true
+  industry: Life Insurance
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Public Storage
+  ticker: PSA
+  headquarters: Frisco, TX
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Ptc Inc.
+  ticker: PTC
+  headquarters: Boston, MA
+  us_headquartered: true
+  industry: Services-Prepackaged Software
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: ptc
+  site: PTC
+  host: wd1
+  search_text: engineer
+- company: Quanta Services, Inc.
+  ticker: PWR
+  headquarters: Houston, TX
+  us_headquartered: true
+  industry: Electrical Work
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Qnity Electronics, Inc.
+  ticker: Q
+  headquarters: Wilmington, DE
+  us_headquartered: true
+  industry: Semiconductors & Related Devices
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Royal Caribbean Cruises Ltd
+  ticker: RCL
+  headquarters: Miami, FL
+  us_headquartered: true
+  industry: Water Transportation
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Regency Centers Corp
+  ticker: REG
+  headquarters: Jacksonville, FL
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Regions Financial Corp
+  ticker: RF
+  headquarters: Birmingham, AL
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Raymond James Financial Inc
+  ticker: RJF
+  headquarters: St Petersburg, FL
+  us_headquartered: true
+  industry: Security Brokers, Dealers & Flotation Companies
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: raymondjames
+  site: RaymondJamesEarlyCareers
+  host: wd1
+  search_text: engineer
+- company: Ralph Lauren Corp
+  ticker: RL
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Men's & Boys' Furnishgs, Work Clothg, & Allied Garments
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Resmed Inc
+  ticker: RMD
+  headquarters: San Diego, CA
+  us_headquartered: true
+  industry: Surgical & Medical Instruments & Apparatus
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: resmed
+  site: ResMed_External_Careers
+  host: wd3
+  search_text: engineer
+- company: Rockwell Automation, Inc
+  ticker: ROK
+  headquarters: Milwaukee, WI
+  us_headquartered: true
+  industry: Measuring & Controlling Devices, NEC
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: rockwellautomation
+  site: External-Rockwell-Automation-Early-Careers
+  host: wd1
+  search_text: engineer
+- company: Rollins Inc
+  ticker: ROL
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Services-To Dwellings & Other Buildings
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Republic Services, Inc.
+  ticker: RSG
+  headquarters: Phoenix, AZ
+  us_headquartered: true
+  industry: Refuse Systems
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Rtx Corp
+  ticker: RTX
+  headquarters: Arlington, VA
+  us_headquartered: true
+  industry: Aircraft Engines & Engine Parts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Revvity, Inc.
+  ticker: RVTY
+  headquarters: Waltham, MA
+  us_headquartered: true
+  industry: Laboratory Analytical Instruments
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Sba Communications Corp
+  ticker: SBAC
+  headquarters: Boca Raton, FL
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Schwab Charles Corp
+  ticker: SCHW
+  headquarters: Westlake, TX
+  us_headquartered: true
+  industry: Security Brokers, Dealers & Flotation Companies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Sherwin Williams Co
+  ticker: SHW
+  headquarters: Cleveland, OH
+  us_headquartered: true
+  industry: Retail-Building Materials, Hardware, Garden Supply
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: J M Smucker Co
+  ticker: SJM
+  headquarters: Orrville, OH
+  us_headquartered: true
+  industry: Canned, Fruits, Veg, Preserves, Jams & Jellies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Super Micro Computer, Inc.
+  ticker: SMCI
+  headquarters: San Jose, CA
+  us_headquartered: true
+  industry: Electronic Computers
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: super
+  confirm_before_enabling: Greenhouse board 'super' belongs to Super Technologies,
+    a different company; find Super Micro's real board token
+- company: Snap-On Inc
+  ticker: SNA
+  headquarters: Kenosha, WI
+  us_headquartered: true
+  industry: Cutlery, Handtools & General Hardware
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Southern Co
+  ticker: SO
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Solventum Corp
+  ticker: SOLV
+  headquarters: Eagan, MN
+  us_headquartered: true
+  industry: Surgical & Medical Instruments & Apparatus
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Simon Property Group Inc.
+  ticker: SPG
+  headquarters: Indianapolis, IN
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: S&P Global Inc.
+  ticker: SPGI
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Services-Consumer Credit Reporting, Collection Agencies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Sempra
+  ticker: SRE
+  headquarters: San Diego, CA
+  us_headquartered: true
+  industry: Gas & Other Services Combined
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Steel Dynamics Inc
+  ticker: STLD
+  headquarters: Fort Wayne, IN
+  us_headquartered: true
+  industry: Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: State Street Corp
+  ticker: STT
+  headquarters: Boston, MA
+  us_headquartered: true
+  industry: State Commercial Banks
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: statestreet
+  site: Global
+  host: wd1
+  search_text: engineer
+- company: Constellation Brands, Inc.
+  ticker: STZ
+  headquarters: Rochester, NY
+  us_headquartered: true
+  industry: Beverages
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Stanley Black & Decker, Inc.
+  ticker: SWK
+  headquarters: New Britain, CT
+  us_headquartered: true
+  industry: Cutlery, Handtools & General Hardware
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Skyworks Solutions, Inc.
+  ticker: SWKS
+  headquarters: Irvine, CA
+  us_headquartered: true
+  industry: Semiconductors & Related Devices
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Synchrony Financial
+  ticker: SYF
+  headquarters: Stamford, CT
+  us_headquartered: true
+  industry: Finance Services
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: synchronyfinancial
+  site: University
+  host: wd5
+  search_text: engineer
+- company: Stryker Corp
+  ticker: SYK
+  headquarters: Portage, MI
+  us_headquartered: true
+  industry: Surgical & Medical Instruments & Apparatus
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: stryker
+  site: StrykerCareers
+  host: wd1
+  search_text: engineer
+- company: Sysco Corp
+  ticker: SYY
+  headquarters: Houston, TX
+  us_headquartered: true
+  industry: Wholesale-Groceries & Related Products
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: At&T Inc.
+  ticker: T
+  headquarters: Dallas, TX
+  us_headquartered: true
+  industry: Telephone Communications (No Radiotelephone)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: att
+  site: ATTCollege
+  host: wd1
+  search_text: engineer
+  confirm_before_enabling: '''att'' is a generic word or an initialism, so it cannot
+    identify At&T Inc.'
+- company: Molson Coors Beverage Co
+  ticker: TAP
+  headquarters: Golden, CO
+  us_headquartered: true
+  industry: Malt Beverages
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Transdigm Group Inc
+  ticker: TDG
+  headquarters: Cleveland, OH
+  us_headquartered: true
+  industry: Aircraft Parts & Auxiliary Equipment, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Bio-Techne Corp
+  ticker: TECH
+  headquarters: Minneapolis, MN
+  us_headquartered: true
+  industry: Biological Products, (No Diagnostic Substances)
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: biotechne
+  site: Biotechne
+  host: wd5
+  search_text: engineer
+- company: Truist Financial Corp
+  ticker: TFC
+  headquarters: Charlotte, NC
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Target Corp
+  ticker: TGT
+  headquarters: Minneapolis, MN
+  us_headquartered: true
+  industry: Retail-Variety Stores
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: target
+  site: targetcareers
+  host: wd5
+  search_text: engineer
+- company: Tjx Companies Inc /De/
+  ticker: TJX
+  headquarters: Framingham, MA
+  us_headquartered: true
+  industry: Retail-Family Clothing Stores
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Tko Group Holdings, Inc.
+  ticker: TKO
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Services-Amusement & Recreation Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Thermo Fisher Scientific Inc.
+  ticker: TMO
+  headquarters: Waltham, MA
+  us_headquartered: true
+  industry: Measuring & Controlling Devices, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Tapestry, Inc.
+  ticker: TPR
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Leather & Leather Products
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Price T Rowe Group Inc
+  ticker: TROW
+  headquarters: Baltimore, MD
+  us_headquartered: true
+  industry: Investment Advice
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Travelers Companies, Inc.
+  ticker: TRV
+  headquarters: Saint Paul, MN
+  us_headquartered: true
+  industry: Fire, Marine & Casualty Insurance
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Tractor Supply Co /De/
+  ticker: TSCO
+  headquarters: Brentwood, TN
+  us_headquartered: true
+  industry: Retail-Building Materials, Hardware, Garden Supply
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Tyson Foods, Inc.
+  ticker: TSN
+  headquarters: Springdale, AR
+  us_headquartered: true
+  industry: Poultry Slaughtering and Processing
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: tysonfoods
+  site: TSN
+  host: wd5
+  search_text: engineer
+- company: Trade Desk, Inc.
+  ticker: TTD
+  headquarters: Ventura, CA
+  us_headquartered: true
+  industry: Services-Computer Programming, Data Processing, Etc.
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Textron Inc
+  ticker: TXT
+  headquarters: Providence, RI
+  us_headquartered: true
+  industry: Aircraft & Parts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Tyler Technologies Inc
+  ticker: TYL
+  headquarters: Plano, TX
+  us_headquartered: true
+  industry: Services-Prepackaged Software
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: United Airlines Holdings, Inc.
+  ticker: UAL
+  headquarters: Chicago, IL
+  us_headquartered: true
+  industry: Air Transportation, Scheduled
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Uber Technologies, Inc
+  ticker: UBER
+  headquarters: San Francisco, CA
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Udr, Inc.
+  ticker: UDR
+  headquarters: Highlands Ranch, CO
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Universal Health Services Inc
+  ticker: UHS
+  headquarters: King Of Prussia, PA
+  us_headquartered: true
+  industry: Services-General Medical & Surgical Hospitals, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Ulta Beauty, Inc.
+  ticker: ULTA
+  headquarters: Bolingbrook, IL
+  us_headquartered: true
+  industry: Retail-Retail Stores, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Unitedhealth Group Inc
+  ticker: UNH
+  headquarters: Eden Prairie, MN
+  us_headquartered: true
+  industry: Hospital & Medical Service Plans
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Union Pacific Corp
+  ticker: UNP
+  headquarters: Omaha, NE
+  us_headquartered: true
+  industry: Railroads, Line-Haul Operating
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: United Parcel Service Inc
+  ticker: UPS
+  headquarters: Atlanta, GA
+  us_headquartered: true
+  industry: Trucking & Courier Services (No Air)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: United Rentals, Inc.
+  ticker: URI
+  headquarters: Stamford, CT
+  us_headquartered: true
+  industry: Services-Equipment Rental & Leasing, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Us Bancorp \De\
+  ticker: USB
+  headquarters: Minneapolis, MN
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Visa Inc.
+  ticker: V
+  headquarters: San Francisco, CA
+  us_headquartered: true
+  industry: Services-Business Services, NEC
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: visa
+  site: Visa_Early_Careers
+  host: wd5
+  search_text: engineer
+- company: Veeva Systems Inc
+  ticker: VEEV
+  headquarters: Pleasanton, CA
+  us_headquartered: true
+  industry: Services-Prepackaged Software
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+  ats: lever
+  board_token: veeva
+  confirm_before_enabling: Board 'veeva' does not confirm it belongs to this company
+- company: Vici Properties Inc.
+  ticker: VICI
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Veralto Corp
+  ticker: VLTO
+  headquarters: Waltham, MA
+  us_headquartered: true
+  industry: Instruments For Meas & Testing of  Electricity & Elec Signals
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: veralto
+  site: EskoJobs
+  host: wd1
+  search_text: engineer
+- company: Vulcan Materials Co
+  ticker: VMC
+  headquarters: Birmingham, AL
+  us_headquartered: true
+  industry: Mining & Quarrying of  Nonmetallic Minerals (No Fuels)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Verisk Analytics, Inc.
+  ticker: VRSK
+  headquarters: Jersey City, NJ
+  us_headquartered: true
+  industry: Services-Computer Processing & Data Preparation
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Verisign Inc/Ca
+  ticker: VRSN
+  headquarters: Reston, VA
+  us_headquartered: true
+  industry: Services-Computer Programming Services
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: verisign
+- company: Vertiv Holdings Co
+  ticker: VRT
+  headquarters: Westerville, OH
+  us_headquartered: true
+  industry: Electronic Components, NEC
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Vistra Corp.
+  ticker: VST
+  headquarters: Irving, TX
+  us_headquartered: true
+  industry: Electric Services
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Ventas, Inc.
+  ticker: VTR
+  headquarters: Chicago, IL
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Viatris Inc
+  ticker: VTRS
+  headquarters: Canonsburg, PA
+  us_headquartered: true
+  industry: Pharmaceutical Preparations
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: viatris
+  site: External
+  host: wd5
+  search_text: engineer
+- company: Verizon Communications Inc
+  ticker: VZ
+  headquarters: New York, NY
+  us_headquartered: true
+  industry: Telephone Communications (No Radiotelephone)
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Westinghouse Air Brake Technologies Corp
+  ticker: WAB
+  headquarters: Pittsburgh, PA
+  us_headquartered: true
+  industry: Railroad Equipment
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Waters Corp /De/
+  ticker: WAT
+  headquarters: Milford, MA
+  us_headquartered: true
+  industry: Laboratory Analytical Instruments
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Wec Energy Group, Inc.
+  ticker: WEC
+  headquarters: Milwaukee, WI
+  us_headquartered: true
+  industry: Electric & Other Services Combined
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Welltower Inc.
+  ticker: WELL
+  headquarters: Toledo, OH
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Wells Fargo & Company/Mn
+  ticker: WFC
+  headquarters: San Francisco, CA
+  us_headquartered: true
+  industry: National Commercial Banks
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Waste Management Inc
+  ticker: WM
+  headquarters: Houston, TX
+  us_headquartered: true
+  industry: Refuse Systems
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Berkley W R Corp
+  ticker: WRB
+  headquarters: Greenwich, CT
+  us_headquartered: true
+  industry: Fire, Marine & Casualty Insurance
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Williams Sonoma Inc
+  ticker: WSM
+  headquarters: San Francisco, CA
+  us_headquartered: true
+  industry: Retail-Home Furniture, Furnishings & Equipment Stores
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: West Pharmaceutical Services Inc
+  ticker: WST
+  headquarters: Exton, PA
+  us_headquartered: true
+  industry: Surgical & Medical Instruments & Apparatus
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Weyerhaeuser Co
+  ticker: WY
+  headquarters: Seattle, WA
+  us_headquartered: true
+  industry: Real Estate Investment Trusts
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Wynn Resorts Ltd
+  ticker: WYNN
+  headquarters: Las Vegas, NV
+  us_headquartered: true
+  industry: Hotels & Motels
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Xylem Inc.
+  ticker: XYL
+  headquarters: Washington, DC
+  us_headquartered: true
+  industry: Pumps & Pumping Equipment
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Block, Inc.
+  ticker: XYZ
+  headquarters: Oakland, CA
+  us_headquartered: true
+  industry: Services-Prepackaged Software
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: greenhouse
+  board_token: block
+- company: Yum Brands Inc
+  ticker: YUM
+  headquarters: Louisville, KY
+  us_headquartered: true
+  industry: Retail-Eating  Places
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Zimmer Biomet Holdings, Inc.
+  ticker: ZBH
+  headquarters: Warsaw, IN
+  us_headquartered: true
+  industry: Orthopedic, Prosthetic & Surgical Appliances & Supplies
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Zebra Technologies Corp
+  ticker: ZBRA
+  headquarters: Lincolnshire, IL
+  us_headquartered: true
+  industry: General Industrial Machinery & Equipment
+  etfs:
+  - SPY
+  enabled: false
+  everify: unknown
+  sponsorship_history: unknown
+- company: Zoetis Inc.
+  ticker: ZTS
+  headquarters: Parsippany, NJ
+  us_headquartered: true
+  industry: Pharmaceutical Preparations
+  etfs:
+  - SPY
+  enabled: true
+  everify: unknown
+  sponsorship_history: unknown
+  ats: workday
+  tenant: zoetis
+  site: zoetis
+  host: wd5
   search_text: engineer

@@ -39,10 +39,23 @@ DEFAULT_SOURCES = {
         "url": "https://api.nasdaq.com/api/quote/list-type/nasdaq100",
         "format": "nasdaq",
     },
-    # First Trust publishes GRID holdings only as an HTML page. Scraping it
-    # would be exactly the kind of fragile method the spec rules out, so the
-    # symbol stays unconfigured until a structured document is supplied.
+    "SPY": {
+        # SPY's own provider (State Street) publishes holdings only as XLSX, and
+        # Invesco-style downloads reject non-browser clients. VOO tracks the same
+        # S&P 500 index and publishes structured JSON, so its constituent list is
+        # used to answer "is this company in the S&P 500". Override with
+        # ETF_SPY_URL if you would rather supply State Street's own file.
+        "url": "https://investor.vanguard.com/investment-products/etfs/profile/api/VOO"
+        "/portfolio-holding/stock",
+        "format": "vanguard",
+    },
+    # No structured public source. First Trust publishes GRID holdings only as an
+    # HTML page, and Invesco (TAN) returns 406 to any non-browser client.
+    # Scraping either would be the fragile method the brief rules out, so these
+    # stay unconfigured until a file is supplied via ETF_<SYMBOL>_URL or the
+    # etf_holdings config key, both of which accept a local path.
     "GRID": {"url": "", "format": "csv"},
+    "TAN": {"url": "", "format": "csv"},
 }
 
 

@@ -1,0 +1,2454 @@
+etfs:
+  - QQQ
+  - SPY
+  - ARKQ
+  - VDE
+  - GRID
+  - TAN
+preferred_states:
+  - FL
+  - TX
+  - NY
+  - MA
+  - NC
+secondary_states:
+  - NJ
+  - PA
+  - VA
+  - MD
+  - DC
+  - GA
+  - TN
+  - OH
+  - MI
+  - IL
+  - IN
+  - WI
+  - MN
+exception_states:
+  - CO
+excluded_states:
+  - CA
+  - WA
+  - OR
+  - NV
+  - AZ
+  - ID
+  - MT
+  - UT
+  - WY
+  - NM
+  - AK
+  - HI
+maximum_job_age_days: 15
+minimum_score: 60
+candidate:
+  citizenship: Brazilian
+  graduation_date: '2026-12-15'
+  degree: Electronic Engineering
+  immediate_sponsorship_required: false
+  work_authorization: F-1 OPT with potential STEM OPT extension, subject to eligibility
+search_keywords:
+  - engineer
+  - electronics engineer
+  - electrical engineer
+  - hardware engineer
+  - embedded systems
+  - embedded engineer
+  - firmware engineer
+  - systems engineer
+  - test engineer
+  - validation engineer
+  - verification engineer
+  - controls engineer
+  - automation engineer
+  - power electronics
+  - semiconductor engineer
+  - field applications engineer
+  - product engineer
+  - manufacturing engineer
+  - reliability engineer
+  - rf engineer
+  - signal integrity
+  - pcb
+  - robotics engineer
+  - mechatronics engineer
+  - energy systems engineer
+  - grid engineer
+  - battery engineer
+  - rotational program
+entry_level_terms:
+  - entry level
+  - entry-level
+  - new graduate
+  - university graduate
+  - early career
+  - engineer
+  - engineer i
+  - associate engineer
+  - rotational
+  - new college graduate
+excluded_title_terms:
+  - senior
+  - sr
+  - staff
+  - principal
+  - lead
+  - manager
+  - director
+  - head
+  - architect
+  - ii
+  - iii
+  - iv
+require_electronics_signal: true
+report_output_path: output/job_report.html
+database_path: output/job_finder.sqlite3
+maximum_jobs_per_company: 100
+request_timeout_seconds: 20
+request_delay_seconds: 1.0
+respect_robots: true
+cache:
+  enabled: true
+  directory: output/cache
+  ttl_seconds: 3600
+retry:
+  attempts: 3
+  minimum_wait_seconds: 1
+  maximum_wait_seconds: 8
+logging_level: INFO
+strict_publication_dates: true
+contact_email: robson.jdf@gmail.com
+etf_holdings: {}
+company_sources:
+  - company: Example Semiconductor
+    ticker: EXM
+    headquarters: Austin, TX
+    us_headquartered: true
+    industry: Semiconductors
+    mission: Develop energy-efficient mixed-signal devices.
+    etfs:
+      - QQQ
+    ats: greenhouse
+    board_token: replace-with-greenhouse-board-token
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Example Automation
+    ticker: EXA
+    headquarters: Milwaukee, WI
+    us_headquartered: true
+    industry: Industrial automation
+    etfs:
+      - GRID
+    ats: workday
+    tenant: replace-with-workday-tenant
+    site: replace-with-workday-site
+    host: wd1
+    search_text: engineer
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Apple Inc.
+    ticker: AAPL
+    headquarters: Cupertino, CA
+    us_headquartered: true
+    industry: Electronic Computers
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Airbnb, Inc.
+    ticker: ABNB
+    headquarters: San Francisco, CA
+    us_headquartered: true
+    industry: Services-To Dwellings & Other Buildings
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: airbnb
+  - company: Archer Aviation Inc.
+    ticker: ACHR
+    headquarters: San Jose, CA
+    us_headquartered: true
+    industry: Aircraft
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: archer
+    confirm_before_enabling:
+      Board 'archer' does not confirm it belongs to this company
+      (it calls itself 'Archer Veterinary Clinic')
+  - company: Adobe Inc.
+    ticker: ADBE
+    headquarters: San Jose, CA
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: adobe
+    site: external_experienced
+    host: wd5
+    search_text: engineer
+  - company: Analog Devices Inc
+    ticker: ADI
+    headquarters: Wilmington, MA
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: analogdevices
+    site: External
+    host: wd1
+    search_text: engineer
+  - company: Automatic Data Processing Inc
+    ticker: ADP
+    headquarters: Roseland, NJ
+    us_headquartered: true
+    industry: Services-Computer Processing & Data Preparation
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Autodesk, Inc.
+    ticker: ADSK
+    headquarters: San Francisco, CA
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: autodesk
+    site: Ext
+    host: wd1
+    search_text: engineer
+  - company: American Electric Power Co Inc
+    ticker: AEP
+    headquarters: Columbus, OH
+    us_headquartered: true
+    industry: Electric Services
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Atlas Energy Solutions Inc.
+    ticker: AESI
+    headquarters: Austin, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Astera Labs, Inc.
+    ticker: ALAB
+    headquarters: San Jose, CA
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: asteralabs
+  - company: Alnylam Pharmaceuticals, Inc.
+    ticker: ALNY
+    headquarters: Cambridge, MA
+    us_headquartered: true
+    industry: Pharmaceutical Preparations
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: alnylampharmaceuticals
+  - company: Antero Midstream Corp
+    ticker: AM
+    headquarters: Denver, CO
+    us_headquartered: true
+    industry: Natural Gas Transmission
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Applied Materials Inc /De
+    ticker: AMAT
+    headquarters: Santa Clara, CA
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Advanced Micro Devices Inc
+    ticker: AMD
+    headquarters: Santa Clara, CA
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Amgen Inc
+    ticker: AMGN
+    headquarters: Thousand Oaks, CA
+    us_headquartered: true
+    industry: Biological Products, (No Diagnostic Substances)
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: amgen
+    site: agency
+    host: wd1
+    search_text: engineer
+  - company: Amazon Com Inc
+    ticker: AMZN
+    headquarters: Seattle, WA
+    us_headquartered: true
+    industry: Retail-Catalog & Mail-Order Houses
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Apa Corp
+    ticker: APA
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Applovin Corp
+    ticker: APP
+    headquarters: Palo Alto, CA
+    us_headquartered: true
+    industry: Services-Computer Programming, Data Processing, Etc.
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: applovin
+  - company: Antero Resources Corp
+    ticker: AR
+    headquarters: Denver, CO
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Archrock, Inc.
+    ticker: AROC
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Natural Gas Transmission
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Aurora Innovation, Inc.
+    ticker: AUR
+    headquarters: Pittsburgh, PA
+    us_headquartered: true
+    industry: Services-Computer Integrated Systems Design
+    etfs:
+      - ARKQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: aurorainnovation
+  - company: Aerovironment Inc
+    ticker: AVAV
+    headquarters: Arlington, VA
+    us_headquartered: true
+    industry: Aircraft
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Broadcom Inc.
+    ticker: AVGO
+    headquarters: Palo Alto, CA
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: broadcom
+    site: External_Career
+    host: wd1
+    search_text: engineer
+  - company: Axon Enterprise, Inc.
+    ticker: AXON
+    headquarters: Scottsdale, AZ
+    us_headquartered: true
+    industry: Ordnance & Accessories, (No Vehicles/Guided Missiles)
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: axon
+  - company: Booking Holdings Inc.
+    ticker: BKNG
+    headquarters: Norwalk, CT
+    us_headquartered: true
+    industry: Transportation Services
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Baker Hughes Co
+    ticker: BKR
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Machinery & Equipment
+    etfs:
+      - QQQ
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: bakerhughes
+    site: BakerHughes
+    host: wd5
+    search_text: engineer
+  - company: Bkv Corp
+    ticker: BKV
+    headquarters: Denver, CO
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Peabody Energy Corp
+    ticker: BTU
+    headquarters: St Louis, MO
+    us_headquartered: true
+    industry: Bituminous Coal & Lignite Surface Mining
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Bwx Technologies, Inc.
+    ticker: BWXT
+    headquarters: Lynchburg, VA
+    us_headquartered: true
+    industry: Engines & Turbines
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Caterpillar Inc
+    ticker: CAT
+    headquarters: Irving, TX
+    us_headquartered: true
+    industry: Construction Machinery & Equip
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Cadence Design Systems Inc
+    ticker: CDNS
+    headquarters: San Jose, CA
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Constellation Energy Corp
+    ticker: CEG
+    headquarters: Baltimore, MD
+    us_headquartered: true
+    industry: Electric Services
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Chord Energy Corp
+    ticker: CHRD
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: chordenergy
+    site: external
+    host: wd1
+    search_text: engineer
+  - company: Core Laboratories Inc. /De/
+    ticker: CLB
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Calumet, Inc. /De
+    ticker: CLMT
+    headquarters: Indianapolis, IN
+    us_headquartered: true
+    industry: Petroleum Refining
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Clean Energy Fuels Corp.
+    ticker: CLNE
+    headquarters: Newport Beach, CA
+    us_headquartered: true
+    industry: Gas & Other Services Combined
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Comcast Corp
+    ticker: CMCSA
+    headquarters: Philadelphia, PA
+    us_headquartered: true
+    industry: Cable & Other Pay Television Services
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: comcast
+    site: Comcast_Careers
+    host: wd5
+    search_text: engineer
+  - company: Core Natural Resources, Inc.
+    ticker: CNR
+    headquarters: Canonsburg, PA
+    us_headquartered: true
+    industry: Silver Ores
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Cnx Resources Corp
+    ticker: CNX
+    headquarters: Canonsburg, PA
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Conocophillips
+    ticker: COP
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Petroleum Refining
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: conocophillips
+    site: eQuest
+    host: wd1
+    search_text: engineer
+  - company: Costco Wholesale Corp /New
+    ticker: COST
+    headquarters: Issaquah, WA
+    us_headquartered: true
+    industry: Retail-Variety Stores
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Copart Inc
+    ticker: CPRT
+    headquarters: Dallas, TX
+    us_headquartered: true
+    industry: Retail-Auto Dealers & Gasoline Stations
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: California Resources Corp
+    ticker: CRC
+    headquarters: Long Beach, CA
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Crescent Energy Co
+    ticker: CRGY
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: crescent
+  - company: Comstock Resources Inc
+    ticker: CRK
+    headquarters: Frisco, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: comstock
+  - company: Crowdstrike Holdings, Inc.
+    ticker: CRWD
+    headquarters: Austin, TX
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: crowdstrike
+    site: crowdstrikecareers
+    host: wd5
+    search_text: engineer
+  - company: Coreweave, Inc.
+    ticker: CRWV
+    headquarters: Livingston, NJ
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: coreweave
+  - company: Cisco Systems, Inc.
+    ticker: CSCO
+    headquarters: San Jose, CA
+    us_headquartered: true
+    industry: Computer Communications Equipment
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: cisco
+    site: Cisco_Careers
+    host: wd5
+    search_text: engineer
+  - company: Csx Corp
+    ticker: CSX
+    headquarters: Jacksonville, FL
+    us_headquartered: true
+    industry: Railroads, Line-Haul Operating
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Cintas Corp
+    ticker: CTAS
+    headquarters: Cincinnati, OH
+    us_headquartered: true
+    industry: Men's & Boys' Furnishgs, Work Clothg, & Allied Garments
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Cvr Energy Inc
+    ticker: CVI
+    headquarters: Sugar Land, TX
+    us_headquartered: true
+    industry: Petroleum Refining
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Chevron Corp
+    ticker: CVX
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Petroleum Refining
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: chevron
+    site: University
+    host: wd5
+    search_text: engineer
+  - company: Doordash, Inc.
+    ticker: DASH
+    headquarters: San Francisco, CA
+    us_headquartered: true
+    industry: Services-Business Services, NEC
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Datadog, Inc.
+    ticker: DDOG
+    headquarters: New York, NY
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: datadog
+  - company: Deere & Co
+    ticker: DE
+    headquarters: Moline, IL
+    us_headquartered: true
+    industry: Farm Machinery & Equipment
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Diversified Energy Co
+    ticker: DEC
+    headquarters: Birmingham, AL
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Hf Sinclair Corp
+    ticker: DINO
+    headquarters: Dallas, TX
+    us_headquartered: true
+    industry: Pipe Lines (No Natural Gas)
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Delek Us Holdings, Inc.
+    ticker: DK
+    headquarters: Brentwood, TN
+    us_headquartered: true
+    industry: Petroleum Refining
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Dt Midstream, Inc.
+    ticker: DTM
+    headquarters: Detroit, MI
+    us_headquartered: true
+    industry: Natural Gas Transmission
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Devon Energy Corp/De
+    ticker: DVN
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Dexcom Inc
+    ticker: DXCM
+    headquarters: San Diego, CA
+    us_headquartered: true
+    industry: Surgical & Medical Instruments & Apparatus
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: dexcom
+    site: Dexcom
+    host: wd1
+    search_text: engineer
+  - company: Electronic Arts Inc.
+    ticker: EA
+    headquarters: Redwood City, CA
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Excelerate Energy, Inc.
+    ticker: EE
+    headquarters: The Woodlands, TX
+    us_headquartered: true
+    industry: Natural Gas Distribution
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Vaalco Energy Inc /De/
+    ticker: EGY
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Eog Resources Inc
+    ticker: EOG
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Eqt Corp
+    ticker: EQT
+    headquarters: Canonsburg, PA
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Exelon Corp
+    ticker: EXC
+    headquarters: Chicago, IL
+    us_headquartered: true
+    industry: Electric & Other Services Combined
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Expand Energy Corp
+    ticker: EXE
+    headquarters: Spring, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Diamondback Energy, Inc.
+    ticker: FANG
+    headquarters: Midland, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - QQQ
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Fastenal Co
+    ticker: FAST
+    headquarters: Winona, MN
+    us_headquartered: true
+    industry: Retail-Building Materials, Hardware, Garden Supply
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Forum Energy Technologies, Inc.
+    ticker: FET
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Machinery & Equipment
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Flowco Holdings Inc.
+    ticker: FLOC
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Machinery & Equipment
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Fortinet, Inc.
+    ticker: FTNT
+    headquarters: Sunnyvale, CA
+    us_headquartered: true
+    industry: Computer Peripheral Equipment, NEC
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Ge Healthcare Technologies Inc.
+    ticker: GEHC
+    headquarters: Chicago, IL
+    us_headquartered: true
+    industry: X-Ray Apparatus & Tubes & Related Irradiation Apparatus
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Gevo, Inc.
+    ticker: GEVO
+    headquarters: Englewood, CO
+    us_headquartered: true
+    industry: Industrial Organic Chemicals
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Gilead Sciences, Inc.
+    ticker: GILD
+    headquarters: Foster City, CA
+    us_headquartered: true
+    industry: Biological Products, (No Diagnostic Substances)
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Alphabet Inc.
+    ticker: GOOG
+    headquarters: Mountain View, CA
+    us_headquartered: true
+    industry: Services-Computer Programming, Data Processing, Etc.
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Alphabet Inc.
+    ticker: GOOGL
+    headquarters: Mountain View, CA
+    us_headquartered: true
+    industry: Services-Computer Programming, Data Processing, Etc.
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Gulfport Energy Corp
+    ticker: GPOR
+    headquarters: Oklahoma City, OK
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: gulfportenergy
+    site: GPOR_Career_Site
+    host: wd5
+    search_text: engineer
+  - company: Green Plains Inc.
+    ticker: GPRE
+    headquarters: Omaha, NE
+    us_headquartered: true
+    industry: Industrial Organic Chemicals
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Granite Ridge Resources, Inc.
+    ticker: GRNT
+    headquarters: Dallas, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Halliburton Co
+    ticker: HAL
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Hess Midstream Lp
+    ticker: HESM
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Helix Energy Solutions Group Inc
+    ticker: HLX
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Honeywell International Inc
+    ticker: HON
+    headquarters: Charlotte, NC
+    us_headquartered: true
+    industry: Aircraft Engines & Engine Parts
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Honeywell Aerospace Inc.
+    ticker: HONA
+    headquarters: Phoenix, AZ
+    us_headquartered: true
+    industry: Aircraft Engines & Engine Parts
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Helmerich & Payne, Inc.
+    ticker: HP
+    headquarters: Tulsa, OK
+    us_headquartered: true
+    industry: Drilling Oil & Gas Wells
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Highpeak Energy, Inc.
+    ticker: HPK
+    headquarters: Fort Worth, TX
+    us_headquartered: true
+    industry: Drilling Oil & Gas Wells
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Idexx Laboratories Inc /De
+    ticker: IDXX
+    headquarters: Westbrook, ME
+    us_headquartered: true
+    industry: In Vitro & In Vivo Diagnostic Substances
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: International Seaways, Inc.
+    ticker: INSW
+    headquarters: New York, NY
+    us_headquartered: true
+    industry: Water Transportation
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Intel Corp
+    ticker: INTC
+    headquarters: Santa Clara, CA
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: intel
+    site: External
+    host: wd1
+    search_text: engineer
+  - company: Intuit Inc.
+    ticker: INTU
+    headquarters: Mountain View, CA
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Innovex International, Inc.
+    ticker: INVX
+    headquarters: Humble, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Machinery & Equipment
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Iridium Communications Inc.
+    ticker: IRDM
+    headquarters: Mclean, VA
+    us_headquartered: true
+    industry: Communications Services, NEC
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Intuitive Surgical Inc
+    ticker: ISRG
+    headquarters: Sunnyvale, CA
+    us_headquartered: true
+    industry: Orthopedic, Prosthetic & Surgical Appliances & Supplies
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Joby Aviation, Inc.
+    ticker: JOBY
+    headquarters: Santa Cruz, CA
+    us_headquartered: true
+    industry: Aircraft
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Kodiak Ai, Inc.
+    ticker: KDK
+    headquarters: Mountain View, CA
+    us_headquartered: true
+    industry: Services-Computer Integrated Systems Design
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: kodiak
+    confirm_before_enabling:
+      Board 'kodiak' was matched by more than one company, so
+      it cannot identify either. Confirm the correct owner before enabling.
+  - company: Keurig Dr Pepper Inc.
+    ticker: KDP
+    headquarters: Frisco, TX
+    us_headquartered: true
+    industry: Beverages
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Kodiak Gas Services, Inc.
+    ticker: KGS
+    headquarters: The Woodlands, TX
+    us_headquartered: true
+    industry: Natural Gas Transmission
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: kodiak
+    confirm_before_enabling:
+      Board 'kodiak' was matched by more than one company, so
+      it cannot identify either. Confirm the correct owner before enabling.
+  - company: Kraft Heinz Co
+    ticker: KHC
+    headquarters: Pittsburgh, PA
+    us_headquartered: true
+    industry: Canned, Frozen & Preservd Fruit, Veg & Food Specialties
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Kla Corp
+    ticker: KLAC
+    headquarters: Milpitas, CA
+    us_headquartered: true
+    industry: Optical Instruments & Lenses
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: kla
+    site: UR
+    host: wd1
+    search_text: engineer
+  - company: Kinder Morgan, Inc.
+    ticker: KMI
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Natural Gas Transmission
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Kinetik Holdings Inc.
+    ticker: KNTK
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Natural Gas Transmission
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Kosmos Energy Ltd.
+    ticker: KOS
+    headquarters: Dallas, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Kimbell Royalty Partners, Lp
+    ticker: KRP
+    headquarters: Fort Worth, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Kratos Defense & Security Solutions, Inc.
+    ticker: KTOS
+    headquarters: San Diego, CA
+    us_headquartered: true
+    industry: Guided Missiles & Space Vehicles & Parts
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Liberty Energy Inc.
+    ticker: LBRT
+    headquarters: Denver, CO
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Centrus Energy Corp
+    ticker: LEU
+    headquarters: Bethesda, MD
+    us_headquartered: true
+    industry: Mining & Quarrying of  Nonmetallic Minerals (No Fuels)
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: L3Harris Technologies, Inc. /De/
+    ticker: LHX
+    headquarters: Melbourne, FL
+    us_headquartered: true
+    industry: Search, Detection, Navigation, Guidance, Aeronautical Sys
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Lumentum Holdings Inc.
+    ticker: LITE
+    headquarters: San Jose, CA
+    us_headquartered: true
+    industry: Communications Equipment, NEC
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: lumentum
+    site: LITE
+    host: wd5
+    search_text: engineer
+  - company: Cheniere Energy, Inc.
+    ticker: LNG
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Natural Gas Distribution
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Dorian Lpg Ltd.
+    ticker: LPG
+    headquarters: Stamford, CT
+    us_headquartered: true
+    industry: Deep Sea Foreign Transportation of  Freight
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Lam Research Corp
+    ticker: LRCX
+    headquarters: Fremont, CA
+    us_headquartered: true
+    industry: Special Industry Machinery, NEC
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Intuitive Machines, Inc.
+    ticker: LUNR
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Search, Detection, Navigation, Guidance, Aeronautical Sys
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Marriott International Inc /Md/
+    ticker: MAR
+    headquarters: Bethesda, MD
+    us_headquartered: true
+    industry: Hotels & Motels
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Microchip Technology Inc
+    ticker: MCHP
+    headquarters: Chandler, AZ
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Mondelez International, Inc.
+    ticker: MDLZ
+    headquarters: Chicago, IL
+    us_headquartered: true
+    industry: Food and Kindred Products
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Meta Platforms, Inc.
+    ticker: META
+    headquarters: Menlo Park, CA
+    us_headquartered: true
+    industry: Services-Computer Programming, Data Processing, Etc.
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Magnolia Oil & Gas Corp
+    ticker: MGY
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: magnolia
+  - company: Monster Beverage Corp
+    ticker: MNST
+    headquarters: Corona, CA
+    us_headquartered: true
+    industry: Bottled & Canned Soft Drinks & Carbonated Waters
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Marathon Petroleum Corp
+    ticker: MPC
+    headquarters: Findlay, OH
+    us_headquartered: true
+    industry: Petroleum Refining
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Monolithic Power Systems, Inc.
+    ticker: MPWR
+    headquarters: West Palm Beach, FL
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Marvell Technology, Inc.
+    ticker: MRVL
+    headquarters: Wilmington, DE
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: marvell
+    site: Scout
+    host: wd1
+    search_text: engineer
+  - company: Microsoft Corp
+    ticker: MSFT
+    headquarters: Redmond, WA
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Strategy Inc
+    ticker: MSTR
+    headquarters: Tysons Corner, VA
+    us_headquartered: true
+    industry: Finance Services
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Matador Resources Co
+    ticker: MTDR
+    headquarters: Dallas, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Micron Technology Inc
+    ticker: MU
+    headquarters: Boise, ID
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: micron
+    site: External
+    host: wd1
+    search_text: engineer
+  - company: Murphy Oil Corp
+    ticker: MUR
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Noble Corp Plc
+    ticker: NE
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Drilling Oil & Gas Wells
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: noble
+  - company: National Energy Services Reunited Corp.
+    ticker: NESR
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: national
+  - company: Nextdecade Corp
+    ticker: NEXT
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Natural Gas Transmisison & Distribution
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: New Fortress Energy Inc.
+    ticker: NFE
+    headquarters: New York, NY
+    us_headquartered: true
+    industry: Natural Gas Distribution
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: new
+    confirm_before_enabling:
+      Board 'new' does not confirm it belongs to this company
+      (it calls itself 'Sonja Inc.  ')
+  - company: Netflix Inc
+    ticker: NFLX
+    headquarters: Los Gatos, CA
+    us_headquartered: true
+    industry: Services-Video Tape Rental
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Natural Gas Services Group Inc
+    ticker: NGS
+    headquarters: Midland, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Northern Oil & Gas, Inc.
+    ticker: NOG
+    headquarters: Minnetonka, MN
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Nov Inc.
+    ticker: NOV
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Machinery & Equipment
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Nvidia Corp
+    ticker: NVDA
+    headquarters: Santa Clara, CA
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: nvidia
+    site: NVIDIAExternalCareerSite
+    host: wd5
+    search_text: engineer
+  - company: Old Dominion Freight Line, Inc.
+    ticker: ODFL
+    headquarters: Thomasville, NC
+    us_headquartered: true
+    industry: Trucking (No Local)
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Oceaneering International Inc
+    ticker: OII
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Oil States International, Inc
+    ticker: OIS
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Machinery & Equipment
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Oneok Inc /New/
+    ticker: OKE
+    headquarters: Tulsa, OK
+    us_headquartered: true
+    industry: Natural Gas Transmisison & Distribution
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Oklo Inc.
+    ticker: OKLO
+    headquarters: Santa Clara, CA
+    us_headquartered: true
+    industry: Electric Services
+    etfs:
+      - ARKQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: oklo
+  - company: O Reilly Automotive Inc
+    ticker: ORLY
+    headquarters: Springfield, MO
+    us_headquartered: true
+    industry: Retail-Auto & Home Supply Stores
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Ovintiv Inc.
+    ticker: OVV
+    headquarters: Denver, CO
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Occidental Petroleum Corp /De/
+    ticker: OXY
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Plains Gp Holdings Lp
+    ticker: PAGP
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Pipe Lines (No Natural Gas)
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Palo Alto Networks Inc
+    ticker: PANW
+    headquarters: Santa Clara, CA
+    us_headquartered: true
+    industry: Computer Peripheral Equipment, NEC
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Par Pacific Holdings, Inc.
+    ticker: PARR
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Paychex Inc
+    ticker: PAYX
+    headquarters: Rochester, NY
+    us_headquartered: true
+    industry: Services-Engineering, Accounting, Research, Management
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Pbf Energy Inc.
+    ticker: PBF
+    headquarters: Parsippany, NJ
+    us_headquartered: true
+    industry: Petroleum Refining
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: pbfenergy
+    site: PBF
+    host: wd1
+    search_text: engineer
+  - company: Paccar Inc
+    ticker: PCAR
+    headquarters: Bellevue, WA
+    us_headquartered: true
+    industry: Motor Vehicles & Passenger Car Bodies
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Pepsico Inc
+    ticker: PEP
+    headquarters: Purchase, NY
+    us_headquartered: true
+    industry: Beverages
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Palantir Technologies Inc.
+    ticker: PLTR
+    headquarters: Aventura, FL
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: lever
+    board_token: palantir
+  - company: Permian Resources Corp
+    ticker: PR
+    headquarters: Midland, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Phillips 66
+    ticker: PSX
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Petroleum Refining
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Patterson Uti Energy Inc
+    ticker: PTEN
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Drilling Oil & Gas Wells
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Propetro Holding Corp.
+    ticker: PUMP
+    headquarters: Midland, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Paypal Holdings, Inc.
+    ticker: PYPL
+    headquarters: San Jose, CA
+    us_headquartered: true
+    industry: Services-Business Services, NEC
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Qualcomm Inc/De
+    ticker: QCOM
+    headquarters: San Diego, CA
+    us_headquartered: true
+    industry: Radio & Tv Broadcasting & Communications Equipment
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Regeneron Pharmaceuticals, Inc.
+    ticker: REGN
+    headquarters: Tarrytown, NY
+    us_headquartered: true
+    industry: Pharmaceutical Preparations
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Ring Energy, Inc.
+    ticker: REI
+    headquarters: The Woodlands, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Riley Exploration Permian, Inc.
+    ticker: REPX
+    headquarters: Oklahoma City, OK
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Rpc Inc
+    ticker: RES
+    headquarters: Atlanta, GA
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Rex American Resources Corp
+    ticker: REX
+    headquarters: Dayton, OH
+    us_headquartered: true
+    industry: Industrial Organic Chemicals
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Rocket Lab Corp
+    ticker: RKLB
+    headquarters: Long Beach, CA
+    us_headquartered: true
+    industry: Guided Missiles & Space Vehicles & Parts
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: rocketlab
+  - company: Roper Technologies Inc
+    ticker: ROP
+    headquarters: Sarasota, FL
+    us_headquartered: true
+    industry: Industrial Instruments For Measurement, Display, and Control
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Ross Stores, Inc.
+    ticker: ROST
+    headquarters: Dublin, CA
+    us_headquartered: true
+    industry: Retail-Family Clothing Stores
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Range Resources Corp
+    ticker: RRC
+    headquarters: Ft Worth, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: range
+  - company: Starbucks Corp
+    ticker: SBUX
+    headquarters: Seattle, WA
+    us_headquartered: true
+    industry: Retail-Eating & Drinking Places
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Sandridge Energy Inc
+    ticker: SD
+    headquarters: Oklahoma City, OK
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Solaris Energy Infrastructure, Inc.
+    ticker: SEI
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Machinery & Equipment
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Slb Limited/Nv
+    ticker: SLB
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Sm Energy Co
+    ticker: SM
+    headquarters: Denver, CO
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Sandisk Corp
+    ticker: SNDK
+    headquarters: Milpitas, CA
+    us_headquartered: true
+    industry: Computer Storage Devices
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Synopsys Inc
+    ticker: SNPS
+    headquarters: Sunnyvale, CA
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Sable Offshore Corp.
+    ticker: SOC
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Space Exploration Technologies Corp
+    ticker: SPCX
+    headquarters: Starbase, TX
+    us_headquartered: true
+    industry: Services-Computer Programming, Data Processing, Etc.
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: space
+    confirm_before_enabling:
+      Board 'space' does not confirm it belongs to this company
+      (it calls itself 'Space Programs')
+  - company: Strata Critical Medical, Inc.
+    ticker: SRTA
+    headquarters: New York, NY
+    us_headquartered: true
+    industry: Services-Health Services
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Sunococorp Llc
+    ticker: SUNC
+    headquarters: Dallas, TX
+    us_headquartered: true
+    industry: Petroleum Refining
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Talos Energy Inc.
+    ticker: TALO
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Tidewater Inc
+    ticker: TDW
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Water Transportation
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Teledyne Technologies Inc
+    ticker: TDY
+    headquarters: Thousand Oaks, CA
+    us_headquartered: true
+    industry: Search, Detection, Navigation, Guidance, Aeronautical Sys
+    etfs:
+      - ARKQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Teradyne, Inc
+    ticker: TER
+    headquarters: North Reading, MA
+    us_headquartered: true
+    industry: Instruments For Meas & Testing of  Electricity & Elec Signals
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: T-Mobile Us, Inc.
+    ticker: TMUS
+    headquarters: Bellevue, WA
+    us_headquartered: true
+    industry: Radiotelephone Communications
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Texas Pacific Land Corp
+    ticker: TPL
+    headquarters: Dallas, TX
+    us_headquartered: true
+    industry: Oil Royalty Traders
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Targa Resources Corp.
+    ticker: TRGP
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Natural Gas Transmission
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Trimble Inc.
+    ticker: TRMB
+    headquarters: Westminster, CO
+    us_headquartered: true
+    industry: Measuring & Controlling Devices, NEC
+    etfs:
+      - ARKQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: trimble
+    site: TrimbleCareers
+    host: wd1
+    search_text: engineer
+  - company: Tesla, Inc.
+    ticker: TSLA
+    headquarters: Austin, TX
+    us_headquartered: true
+    industry: Motor Vehicles & Passenger Car Bodies
+    etfs:
+      - ARKQ
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Tetra Technologies Inc
+    ticker: TTI
+    headquarters: Spring, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: tetra
+  - company: Take Two Interactive Software Inc
+    ticker: TTWO
+    headquarters: New York, NY
+    us_headquartered: true
+    industry: Services-Prepackaged Software
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: greenhouse
+    board_token: taketwo
+  - company: Texas Instruments Inc
+    ticker: TXN
+    headquarters: Dallas, TX
+    us_headquartered: true
+    industry: Semiconductors & Related Devices
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Valero Energy Corp/Tx
+    ticker: VLO
+    headquarters: San Antonio, TX
+    us_headquartered: true
+    industry: Petroleum Refining
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Viper Energy, Inc.
+    ticker: VNOM
+    headquarters: Midland, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Vertex Pharmaceuticals Inc / Ma
+    ticker: VRTX
+    headquarters: Boston, MA
+    us_headquartered: true
+    industry: Pharmaceutical Preparations
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Bristow Group Inc.
+    ticker: VTOL
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Air Transportation, Nonscheduled
+    etfs:
+      - VDE
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: bristow
+    site: Careers
+    host: wd1
+    search_text: engineer
+  - company: Vitesse Energy, Inc.
+    ticker: VTS
+    headquarters: Greenwood Village, CO
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Warner Bros. Discovery, Inc.
+    ticker: WBD
+    headquarters: New York, NY
+    us_headquartered: true
+    industry: Cable & Other Pay Television Services
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: warnerbros
+    site: global
+    host: wd5
+    search_text: engineer
+  - company: Waterbridge Infrastructure Llc
+    ticker: WBI
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Workday, Inc.
+    ticker: WDAY
+    headquarters: Pleasanton, CA
+    us_headquartered: true
+    industry: Services-Computer Processing & Data Preparation
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: workday
+    site: Workday_Early_Career
+    host: wd5
+    search_text: engineer
+  - company: Western Digital Corp
+    ticker: WDC
+    headquarters: San Jose, CA
+    us_headquartered: true
+    industry: Computer Storage Devices
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Weatherford International Plc
+    ticker: WFRD
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Machinery & Equipment
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Cactus, Inc.
+    ticker: WHD
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Machinery & Equipment
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: World Kinect Corp
+    ticker: WKC
+    headquarters: Miami, FL
+    us_headquartered: true
+    industry: Wholesale-Petroleum & Petroleum Products (No Bulk Stations)
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Williams Companies, Inc.
+    ticker: WMB
+    headquarters: Tulsa, OK
+    us_headquartered: true
+    industry: Natural Gas Transmission
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Walmart Inc.
+    ticker: WMT
+    headquarters: Bentonville, AR
+    us_headquartered: true
+    industry: Retail-Variety Stores
+    etfs:
+      - QQQ
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: W&T Offshore Inc
+    ticker: WTI
+    headquarters: Houston, TX
+    us_headquartered: true
+    industry: Crude Petroleum & Natural Gas
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: Select Water Solutions, Inc.
+    ticker: WTTR
+    headquarters: Gainesville, TX
+    us_headquartered: true
+    industry: Oil & Gas Field Services, NEC
+    etfs:
+      - VDE
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  - company: X-Energy, Inc.
+    ticker: XE
+    headquarters: Wilmington, DE
+    us_headquartered: true
+    industry: Fabricated Plate Work (Boiler Shops)
+    etfs:
+      - ARKQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: xenergy
+    site: X-energyUS
+    host: wd5
+    search_text: engineer
+  - company: Xcel Energy Inc
+    ticker: XEL
+    headquarters: Minneapolis, MN
+    us_headquartered: true
+    industry: Electric & Other Services Combined
+    etfs:
+      - QQQ
+    enabled: true
+    everify: unknown
+    sponsorship_history: unknown
+    ats: workday
+    tenant: xcelenergy
+    site: External
+    host: wd1
+    search_text: engineer

@@ -16,13 +16,58 @@ GREENHOUSE_BOARD = "https://boards-api.greenhouse.io/v1/boards/{token}"
 GREENHOUSE_PROBE = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs"
 LEVER_PROBE = "https://api.lever.co/v0/postings/{token}?mode=json&limit=1"
 
-# Suffixes that never appear in a board slug.
+# Two different strips, because they answer two different questions.
+#
+# CORPORATE_SUFFIXES is for *comparing* names, where descriptive words are noise:
+# "Kodiak" and "Kodiak AI, Inc." are plausibly the same company.
 CORPORATE_SUFFIXES = re.compile(
     r"\b(inc|incorporated|corp|corporation|co|company|plc|ltd|limited|holdings?|"
     r"group|the|class|cl|a|b|technologies|technology|systems|international|"
     r"industries|nv|sa|ag|se)\b",
     re.I,
 )
+
+# LEGAL_FORMS is for *building* slugs and tenants, where descriptive words are
+# part of the identity. Stripping "International" and "Group" turned
+# "American International Group" into "american", which is a real but entirely
+# unrelated Workday tenant.
+LEGAL_FORMS = re.compile(
+    r"\b(inc|incorporated|corp|corporation|co|company|plc|ltd|limited|llc|lp|llp|"
+    r"holdings?|the|class|cl|nv|sa|ag|se)\b\.?",
+    re.I,
+)
+
+# A single generic word is not an identity. Each of these resolves to some
+# company's real board, just not the one being searched for.
+GENERIC_SLUGS = frozenset({
+    "american", "national", "united", "general", "first", "new", "standard",
+    "global", "pacific", "atlantic", "continental", "allied", "premier",
+    "universal", "international", "southern", "northern", "eastern", "western",
+    "central", "air", "space", "range", "noble", "summit", "liberty", "capital",
+    "enterprise", "advance", "public", "service", "energy", "power", "digital",
+})
+
+
+def slug_words(company: str) -> list[str]:
+    """Identity-bearing words of a company name, in order."""
+    return [word for word in re.split(r"[^a-z0-9]+", LEGAL_FORMS.sub(" ", (company or "").lower())) if word]
+
+
+def distinctive(slug: str, words: list[str]) -> bool:
+    """Reject a slug that carries no identity of its own.
+
+    Two ways that happens, both observed against live boards:
+    a single generic word ("american" is a real tenant, but not AIG's), and an
+    initialism ("ch" from "C. H. Robinson" is Honda Canada's tenant). A short
+    slug is only rejected when it came from initials, because genuine short
+    tenants exist — KLA's really is "kla".
+    """
+    if not slug or slug in GENERIC_SLUGS:
+        return False
+    contributors = [word for word in words if word and word in slug]
+    if len(slug) <= 3 and (len(contributors) > 1 or any(len(w) == 1 for w in contributors)):
+        return False
+    return True
 
 
 @dataclass
@@ -78,21 +123,22 @@ def name_tokens(name: str) -> set[str]:
 def names_match(board_name: str, company: str) -> bool:
     """Does a board's own declared name identify this registrant?
 
-    The shorter token set must be wholly contained in the longer one. "Kodiak"
-    matches "Kodiak AI"; "Archer Veterinary Clinic" does not match
-    "Archer Aviation", because neither side contains the other.
+    The shorter token set must be contained in the longer one *and* account for
+    at least half of it. Containment alone is too weak: "Super Technologies"
+    reduces to {super}, which is a subset of {super, micro, computer}, so
+    Super Micro Computer matched a gaming company's board. Requiring half the
+    identity keeps "Kodiak" ≈ "Kodiak AI" while rejecting that.
     """
     board, registrant = name_tokens(board_name), name_tokens(company)
     if not board or not registrant:
         return False
     shorter, longer = sorted((board, registrant), key=len)
-    return shorter <= longer
+    return shorter <= longer and len(shorter) * 2 >= len(longer)
 
 
 def board_slugs(company: str) -> list[str]:
     """Plausible Greenhouse/Lever board identifiers for a registrant name."""
-    words = sorted(name_tokens(company))
-    ordered = [word for word in re.split(r"[^a-z0-9]+", CORPORATE_SUFFIXES.sub(" ", company.lower())) if word]
+    ordered = slug_words(company)
     if not ordered:
         return []
     candidates = ["".join(ordered), ordered[0]]
@@ -101,7 +147,7 @@ def board_slugs(company: str) -> list[str]:
         candidates.append("-".join(ordered))
     seen: list[str] = []
     for item in candidates:
-        if len(item) > 2 and item not in seen:
+        if len(item) > 2 and item not in seen and distinctive(item, ordered):
             seen.append(item)
     return seen
 
@@ -122,11 +168,12 @@ def probe_workday(company: str, client: HttpClient) -> tuple[str, str, str] | No
     tenant's own robots.txt, which publishes them as Sitemap directives — the
     file whose entire purpose is telling automated clients what exists.
     """
-    words = [w for w in re.split(r"[^a-z0-9]+", CORPORATE_SUFFIXES.sub(" ", company.lower())) if w]
+    words = slug_words(company)
     if not words:
         return None
     tenants = ["".join(words)] + (["".join(words[:2])] if len(words) > 1 else [])
-    for tenant in dict.fromkeys(tenants):
+    tenants = [t for t in dict.fromkeys(tenants) if distinctive(t, words)]
+    for tenant in tenants:
         for host in WORKDAY_HOSTS:
             try:
                 robots = client.get(WORKDAY_ROBOTS.format(tenant=tenant, host=host)).text
@@ -191,9 +238,9 @@ def _identify(ats: str, token: str, company: str, postings, client: HttpClient) 
         return board_name, names_match(board_name, company)
     # Lever exposes no board-name endpoint, so the slug itself must be a strong
     # match: the full name or its first two words, never a bare first word.
-    words = [w for w in re.split(r"[^a-z0-9]+", CORPORATE_SUFFIXES.sub(" ", company.lower())) if w]
+    words = slug_words(company)
     strong = {"".join(words), "-".join(words)} | ({"".join(words[:2])} if len(words) > 1 else set())
-    return "", token in strong
+    return "", token in strong and distinctive(token, words)
 
 
 def discover(
@@ -202,18 +249,28 @@ def discover(
     config: dict | None = None,
     limit: int | None = None,
     probe: bool = True,
+    known_tickers: set[str] | None = None,
 ) -> tuple[list[Candidate], list[str]]:
-    """Resolve ETF holdings into candidate ``company_sources`` entries."""
+    """Resolve ETF holdings into candidate ``company_sources`` entries.
+
+    ``known_tickers`` are skipped outright. Adding an ETF to an existing config
+    should only cost the lookups for companies that are genuinely new.
+    """
     holdings, errors = collect_holdings(symbols, client, config)
     if not holdings:
         return [], errors
 
+    known = {item.upper() for item in (known_tickers or set())}
     membership: dict[str, list[str]] = {}
     names: dict[str, str] = {}
     for holding in holdings:
         ticker = holding.ticker.upper()
+        if ticker in known:
+            continue
         membership.setdefault(ticker, []).append(holding.etf)
         names.setdefault(ticker, holding.company)
+    if known:
+        LOGGER.info("Skipping %d tickers already in the configuration", len(known))
 
     sec_client = sec.client_for(config, client)
     try:
@@ -302,6 +359,28 @@ def summarize(candidates: list[Candidate]) -> dict[str, list[Candidate]]:
         "no_board": [c for c in candidates if c.us_headquartered and not c.ats],
         "foreign": [c for c in candidates if not c.us_headquartered],
     }
+
+
+def audit_sources(sources: list[dict]) -> list[tuple[dict, str]]:
+    """Re-check already-written entries against the current identity rules.
+
+    Returns the entries that should not be enabled, with the reason. Lets a
+    tightened rule be applied to an existing config without re-probing every
+    board over the network.
+    """
+    problems: list[tuple[dict, str]] = []
+    for source in sources:
+        slug = str(source.get("tenant") or source.get("board_token") or "")
+        if not slug:
+            continue
+        words = slug_words(str(source.get("company", "")))
+        if not distinctive(slug, words):
+            problems.append((
+                source,
+                f"'{slug}' is a generic word or an initialism, so it cannot identify "
+                f"{source.get('company')}",
+            ))
+    return problems
 
 
 def merge_into_config(path, candidates: list[Candidate]) -> int:

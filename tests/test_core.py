@@ -137,6 +137,25 @@ def test_entry_level_titles_survive_the_seniority_filter():
         assert not job.disqualified, title
 
 
+def test_numeric_levels_are_treated_like_roman_ones():
+    """'Engineer 2' is the same grade as 'Engineer II'; 'Engineer 1' is not."""
+    settings = config()
+    settings["excluded_title_terms"] = settings["excluded_title_terms"] + ["2", "3", "4", "5"]
+    for title in ("Test Engineer 2", "Hardware Engineer 3"):
+        job = make_job(title=title, description="PCB design and oscilloscope validation.")
+        evaluate(job, settings, date.today())
+        assert job.disqualified, title
+    for title in ("Test Engineer 1", "Hardware Engineer I"):
+        job = make_job(title=title, description="PCB design and oscilloscope validation.")
+        evaluate(job, settings, date.today())
+        assert not job.disqualified, title
+    # A year in the title must not read as a level.
+    job = make_job(title="Test Engineer Co-Op - Summer 2027",
+                   description="PCB design and oscilloscope validation.")
+    evaluate(job, settings, date.today())
+    assert not job.disqualified
+
+
 def test_seniority_matching_does_not_fire_on_substrings():
     job = make_job(title="Hardware Engineer, IIoT Leadership Program",
                    description="PCB design and oscilloscope validation.")

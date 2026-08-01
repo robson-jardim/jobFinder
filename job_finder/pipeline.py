@@ -91,7 +91,10 @@ class Pipeline:
                 "etfs": sorted(set(source.get("etfs", []) + membership.get(ticker, []))),
                 "maximum_jobs": maximum,
                 # Lets a collector skip detail requests for titles that cannot qualify.
-                "search_keywords": self.config.get("search_keywords", []),
+                "title_rules": {
+                    key: self.config.get(key, [])
+                    for key in ("search_keywords", "excluded_title_terms", "entry_level_terms")
+                },
             }
             collector = COLLECTORS.get(str(source.get("ats", "")).lower())
             if not collector:
@@ -118,8 +121,12 @@ class Pipeline:
         self.stats.jobs_reviewed = len(self.jobs)
         return self.jobs
 
-    def research(self) -> dict:
-        """Enrich configured companies from public filings. Failures are per-company."""
+    def research(self, names: set[str] | None = None) -> dict:
+        """Enrich companies from public filings. Failures are per-company.
+
+        Only companies that actually returned postings are researched; there is
+        no point spending SEC requests on an employer with nothing to report.
+        """
         if self.researched or not self.config.get("research", {}).get("enabled", True):
             return self.companies
         self.researched = True
@@ -131,7 +138,12 @@ class Pipeline:
             LOGGER.warning(message)
             self.stats.source_errors.append(message)
             index = {}
-        for source in self.config.get("company_sources", []):
+        wanted = [
+            source for source in self.config.get("company_sources", [])
+            if names is None or source.get("company") in names
+        ]
+        LOGGER.info("Researching %d companies with postings", len(wanted))
+        for source in wanted:
             company = self.companies.get(source.get("company"))
             if company is None:
                 continue
@@ -146,7 +158,7 @@ class Pipeline:
     def analyze(self, jobs: list[Job] | None = None, filters: dict | None = None) -> list[Job]:
         jobs = jobs if jobs is not None else self.jobs
         filters = filters or {}
-        self.research()
+        self.research({job.company for job in jobs})
         history = self._history()
         eligible: list[Job] = []
         kept: dict[str, Job] = {}
@@ -188,10 +200,13 @@ class Pipeline:
         return self.jobs
 
     def _duplicate_key(self, job: Job) -> str:
-        if job.requisition_id:
-            return f"{normalized(job.company)}|req|{normalized(job.requisition_id)}"
-        if job.url:
-            return f"{normalized(job.company)}|url|{canonical_url(job.url)}"
+        """Signature for collapsing duplicates.
+
+        Company, title and location rather than requisition ID: employers often
+        post the same opening under several requisitions, and from the
+        candidate's side those are one job to apply to. The surviving record
+        carries the collapsed count.
+        """
         return repost_key(job.company, job.title, job.location)
 
     def _history(self) -> dict[str, dict]:

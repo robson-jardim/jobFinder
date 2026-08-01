@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from datetime import date
 
-from job_finder.eligibility import title_matches
+from job_finder.eligibility import title_is_plausible
 from job_finder.models import Job
 from job_finder.normalization import (
     canonical_url,
@@ -50,13 +50,14 @@ def collect(company: dict, client: HttpClient, today: date) -> list[Job]:
     }
     postings = _list_postings(company, client, parts)
     # The listing already carries the title, and every posting costs one extra
-    # request to resolve its real posting date. Skipping titles that cannot
-    # qualify avoids fetching hundreds of irrelevant records per employer.
-    keywords = company.get("search_keywords") or []
-    if keywords:
-        relevant = [item for item in postings if title_matches(item.get("title", ""), keywords)]
+    # request to resolve its real posting date. Applying the title-only rules
+    # first — keyword relevance and seniority — avoids spending hundreds of
+    # requests per employer on roles that eligibility would discard anyway.
+    rules = company.get("title_rules") or {}
+    if rules.get("search_keywords"):
+        relevant = [item for item in postings if title_is_plausible(item.get("title", ""), rules)]
         LOGGER.info(
-            "%s: %d of %d listed postings have a matching title",
+            "%s: %d of %d listed titles can qualify",
             company["company"], len(relevant), len(postings),
         )
         postings = relevant

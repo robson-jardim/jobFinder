@@ -157,3 +157,40 @@ def test_report_still_renders_when_nothing_qualifies(tmp_path):
     assert "No qualifying jobs were found" in content
     assert "No company sources are enabled." in content
 
+
+
+def test_identical_openings_collapse_even_with_different_requisition_ids(tmp_path):
+    """Employers post one role under several requisitions; that is one job to apply to."""
+    from job_finder.pipeline import Pipeline
+
+    config = {
+        "_config_dir": str(tmp_path),
+        "database_path": "jobs.sqlite3",
+        "maximum_job_age_days": 15,
+        "minimum_score": 0,
+        "search_keywords": ["hardware engineer"],
+        "entry_level_terms": ["entry level"],
+        "excluded_title_terms": [],
+        "preferred_states": ["TX"],
+        "excluded_states": ["CA"],
+        "cache": {"enabled": False},
+        "research": {"enabled": False},
+        "company_sources": [
+            {"company": "Acme", "ticker": "ACME", "us_headquartered": True, "enabled": True}
+        ],
+    }
+    pipeline = Pipeline(config)
+
+    def posting(unique_id, requisition):
+        return Job(
+            unique_id=unique_id, company="Acme", title="Hardware Engineer I",
+            location="Austin, TX", state="TX", url=f"https://example.com/{unique_id}",
+            source="test", requisition_id=requisition, publication_date=date.today(),
+            publication_date_confirmed=True,
+            description="Entry level PCB design with oscilloscope validation.",
+        )
+
+    kept = pipeline.analyze([posting("a", "R-1"), posting("b", "R-2"), posting("c", "R-3")])
+    assert len(kept) == 1
+    assert kept[0].duplicates_collapsed == 2
+    assert pipeline.stats.duplicates_collapsed == 2
