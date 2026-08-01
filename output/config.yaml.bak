@@ -1,0 +1,102 @@
+etfs: [QQQ, ARKQ, VDE, GRID]
+preferred_states: [FL, TX, NY, MA, NC]
+secondary_states: [NJ, PA, VA, MD, DC, GA, TN, OH, MI, IL, IN, WI, MN]
+exception_states: [CO]
+excluded_states: [CA, WA, OR, NV, AZ, ID, MT, UT, WY, NM, AK, HI]
+maximum_job_age_days: 15
+minimum_score: 60
+candidate:
+  citizenship: Brazilian
+  graduation_date: "2026-12-15"
+  degree: Electronic Engineering
+  immediate_sponsorship_required: false
+  work_authorization: F-1 OPT with potential STEM OPT extension, subject to eligibility
+# Titles are matched by token subset, so "hardware engineer" also matches
+# "Hardware Design Engineer" and "Engineer I, Hardware".
+search_keywords:
+  - electronics engineer
+  - electrical engineer
+  - hardware engineer
+  - embedded systems
+  - embedded engineer
+  - firmware engineer
+  - systems engineer
+  - test engineer
+  - validation engineer
+  - verification engineer
+  - controls engineer
+  - automation engineer
+  - power electronics
+  - semiconductor engineer
+  - field applications engineer
+  - product engineer
+  - manufacturing engineer
+  - reliability engineer
+  - rf engineer
+  - signal integrity
+  - pcb
+  - robotics engineer
+  - mechatronics engineer
+  - energy systems engineer
+  - grid engineer
+  - battery engineer
+  - rotational program
+entry_level_terms: [entry level, entry-level, new graduate, university graduate, early career, engineer i, associate engineer, rotational, new college graduate]
+report_output_path: output/job_report.html
+database_path: output/job_finder.sqlite3
+maximum_jobs_per_company: 100
+request_timeout_seconds: 20
+# Seconds to wait between requests to the same host. A host's published
+# Crawl-delay is honoured when it asks for longer.
+request_delay_seconds: 1.0
+respect_robots: true
+cache:
+  enabled: true
+  directory: output/cache
+  ttl_seconds: 3600
+retry:
+  attempts: 3
+  minimum_wait_seconds: 1
+  maximum_wait_seconds: 8
+logging_level: INFO
+strict_publication_dates: true
+# The SEC asks automated clients to identify themselves with a contact address.
+contact_email: "robson.jdf@gmail.com"
+# Optional holdings overrides. Accepts a URL or a local path to a file you
+# downloaded yourself. GRID has no default because First Trust publishes its
+# holdings only as an HTML page, which this tool will not scrape.
+etf_holdings: {}
+company_sources:
+  # Run `python main.py discover --write` to populate this list from current ETF
+  # holdings, then review every entry before enabling it. Company metadata must
+  # confirm US headquarters before its jobs are eligible.
+  #
+  # Greenhouse / Lever boards need `ats` and `board_token`:
+  - company: Example Semiconductor
+    ticker: EXM
+    headquarters: Austin, TX
+    us_headquartered: true
+    industry: Semiconductors
+    mission: Develop energy-efficient mixed-signal devices.
+    etfs: [QQQ]
+    ats: greenhouse
+    board_token: replace-with-greenhouse-board-token
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown
+  # Workday tenants need `tenant` and `site` (read them from the careers URL,
+  # https://<tenant>.wd1.myworkdayjobs.com/<site>), plus an optional `host`:
+  - company: Example Automation
+    ticker: EXA
+    headquarters: Milwaukee, WI
+    us_headquartered: true
+    industry: Industrial automation
+    etfs: [GRID]
+    ats: workday
+    tenant: replace-with-workday-tenant
+    site: replace-with-workday-site
+    host: wd1
+    search_text: engineer
+    enabled: false
+    everify: unknown
+    sponsorship_history: unknown

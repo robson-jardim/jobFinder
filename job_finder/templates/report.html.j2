@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electronic Engineering Job Report</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--brand:#075985;--accent:#0e7490;--line:#dbe3ec;--bg:#f5f7fa;--card:#fff;--good:#047857;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--brand)}header{color:white;background:linear-gradient(125deg,#082f49,#0e7490);padding:3.5rem max(1.25rem,calc((100vw - 1180px)/2))}
+header h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:0 0 .7rem}.eyebrow{font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.sample{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:.3rem .7rem;font-weight:800;margin-bottom:1rem}
+main{max-width:1180px;margin:auto;padding:1.5rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1rem}.card,details,.filters{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #0f172a0a}
+.metric{padding:1.1rem}.metric strong{display:block;font-size:2rem;color:var(--brand)}section{margin:2.5rem 0}h2{font-size:1.6rem;border-bottom:2px solid var(--line);padding-bottom:.5rem}h3{margin-top:0}
+.toc{columns:2;max-width:700px}.filters{padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.75rem;position:sticky;top:.5rem;z-index:2}
+label{font-size:.78rem;font-weight:700;color:var(--muted)}select,input{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:.55rem;background:white;color:var(--ink)}
+.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:800px}th,td{text-align:left;padding:.75rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf5f8;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+.badge{display:inline-block;border-radius:999px;padding:.2rem .55rem;margin:.1rem;font-size:.75rem;font-weight:800;background:#e0f2fe;color:#075985}.badge.good{background:#d1fae5;color:var(--good)}.badge.warn{background:#fef3c7;color:var(--warn)}.badge.bad{background:#fee2e2;color:var(--bad)}
+.score{font-weight:900;font-size:1.15rem}.job{margin:1rem 0;overflow:hidden}.job summary{cursor:pointer;padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem;list-style:none}.job summary::-webkit-details-marker{display:none}.job summary:after{content:"＋";margin-left:auto}.job[open] summary:after{content:"−"}.job-body{padding:0 1.25rem 1.25rem;border-top:1px solid var(--line)}
+.job-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.panel{background:#f8fafc;border-radius:10px;padding:1rem}.panel h4{margin:0 0 .45rem}.warning{border-left:4px solid var(--warn);padding:.65rem 1rem;background:#fffbeb}.muted{color:var(--muted)}.hidden{display:none!important}
+.company{padding:1.2rem;margin:1rem 0}.apply{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;border-radius:8px;padding:.55rem .8rem}
+footer{padding:2rem;text-align:center;color:var(--muted)}
+@media(max-width:650px){.toc{columns:1}.filters{position:static}.job summary{align-items:flex-start;flex-wrap:wrap}}
+@media print{body{background:#fff;font-size:11px}header{padding:1rem;color:#000;background:#fff}.filters,.apply{display:none}.card,details{box-shadow:none;break-inside:avoid}.job:not([open]) .job-body{display:block}main{max-width:none}.table-wrap{overflow:visible}}
+</style>
+</head>
+<body>
+<header>
+{% if sample %}<span class="sample">SAMPLE DATA — NOT LIVE JOBS</span>{% endif %}
+<div class="eyebrow">Electronic Engineering · Early Career</div>
+<h1>AI Job Finder Report</h1>
+<p>Generated on {{ stats.generated_at.strftime("%B %d, %Y at %I:%M %p %Z") }}</p>
+</header>
+<main>
+<nav aria-label="Table of contents">
+<h2>Contents</h2>
+<ol class="toc"><li><a href="#summary">Executive summary</a></li><li><a href="#opportunities">Best opportunities</a></li><li><a href="#etfs">Jobs by ETF</a></li><li><a href="#companies">Company profiles</a></li><li><a href="#details">Job details</a></li><li><a href="#insights">Market insights</a></li><li><a href="#changes">Changes</a></li><li><a href="#method">Methodology</a></li></ol>
+</nav>
+<section id="summary">
+<h2>Executive Summary</h2>
+<div class="grid">
+<div class="card metric"><strong>{{ stats.companies_searched }}</strong>companies searched</div>
+<div class="card metric"><strong>{{ stats.jobs_reviewed }}</strong>jobs reviewed</div>
+<div class="card metric"><strong>{{ stats.qualifying_jobs }}</strong>qualifying jobs</div>
+<div class="card metric"><strong>{{ stats.newly_identified }}</strong>new jobs</div>
+<div class="card metric"><strong>{{ stats.removed_jobs }}</strong>expired or removed</div>
+<div class="card metric"><strong>{{ stats.etf_holdings }}</strong>ETF holdings read</div>
+<div class="card metric"><strong>{{ stats.duplicates_collapsed }}</strong>duplicates collapsed</div>
+</div>
+{% if not jobs %}<p class="warning">No qualifying jobs were found. Configure enabled official ATS sources, verify network access, or review the source notices below.</p>{% endif %}
+{% if stats.source_errors %}<div class="warning"><strong>Source notices:</strong><ul>{% for error in stats.source_errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+{% if top_jobs %}
+<h3>Top five opportunities</h3>
+<ol>{% for job in top_jobs %}<li><a href="#job-{{ job.unique_id }}"><strong>{{ job.title }}</strong></a> — {{ job.company }}, {{ job.location }} · <strong>{{ job.score }}</strong>/100 · {{ job.sponsorship }}</li>{% endfor %}</ol>
+{% endif %}
+{% if themes %}
+<h3>Major hiring trends in this run</h3>
+<ul>{% for item in themes %}<li><strong>{{ item.theme }}</strong> — {{ item.count }} qualifying opening{{ '' if item.count == 1 else 's' }} ({% for job in item.examples %}{{ job.company }}{% if not loop.last %}, {% endif %}{% endfor %})</li>{% endfor %}</ul>
+{% endif %}
+{% if jobs %}
+<h3>Visa and sponsorship observations</h3>
+<ul>{% for label, count in sponsorship.counts %}<li>{{ count }} × {{ label }}</li>{% endfor %}
+{% if sponsorship.restricted_total %}<li class="muted">{{ sponsorship.restricted_total }} opening(s) carry a citizenship, clearance, or export-control note. None of these classifications is a guarantee; confirm each with the employer.</li>{% endif %}</ul>
+{% endif %}
+<h3>Recommended actions</h3>
+<ul>{% for action in actions %}<li>{{ action }}</li>{% endfor %}</ul>
+</section>
+<section id="opportunities">
+<h2>Best Opportunities</h2>
+<div class="filters" aria-label="Job filters">
+<div><label for="f-etf">ETF</label><select id="f-etf"><option value="">All</option>{% for etf in etfs %}<option>{{ etf }}</option>{% endfor %}</select></div>
+<div><label for="f-state">State</label><select id="f-state"><option value="">All</option>{% for state in states %}<option>{{ state }}</option>{% endfor %}</select></div>
+<div><label for="f-category">Category</label><select id="f-category"><option value="">All</option>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></div>
+<div><label for="f-score">Minimum score</label><input id="f-score" type="number" min="0" max="100" value="0"></div>
+<div><label for="f-sponsor">Sponsorship</label><select id="f-sponsor"><option value="">All</option><option>High</option><option>Moderate</option><option>Low</option><option>Unknown</option><option>Unlikely</option></select></div>
+<div><label for="f-arrangement">Arrangement</label><select id="f-arrangement"><option value="">All</option><option>onsite</option><option>hybrid</option><option>remote</option></select></div>
+<div><label for="f-company">Company</label><input id="f-company" placeholder="Company name"></div>
+<div><label for="f-date">Published since</label><input id="f-date" type="date"></div>
+</div>
+<p id="filter-count" class="muted" aria-live="polite"></p>
+<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Score</th><th>Company / position</th><th>Location</th><th>Published</th><th>Salary</th><th>Sponsorship</th><th>ETF</th><th>Apply</th></tr></thead>
+<tbody>{% for job in jobs[:20] %}<tr class="filterable" data-etf="{{ job.etfs|join(' ') }}" data-state="{{ job.state }}" data-category="{{ job.category }}" data-score="{{ job.score }}" data-sponsor="{{ job.sponsorship }}" data-arrangement="{{ job.arrangement }}" data-company="{{ job.company|lower }}" data-date="{{ job.publication_date or '' }}"><td>{{ loop.index }}</td><td class="score">{{ job.score }}</td><td><strong>{{ job.company }}</strong><br>{{ job.title }}</td><td>{{ job.location }}</td><td>{{ job.publication_date or 'Not confirmed' }}</td><td>{{ job.salary.display }}</td><td>{{ job.sponsorship }}</td><td>{% for etf in job.etfs %}<span class="badge">{{ etf }}</span>{% endfor %}</td><td><a class="apply" href="{{ job.url }}" rel="noopener">Apply</a></td></tr>{% endfor %}</tbody></table></div>
+</section>
+<section id="etfs"><h2>Jobs Grouped by ETF</h2>
+{% for etf in etfs %}<h3>{{ etf }}</h3><ul>{% for job in jobs if etf in job.etfs %}<li><a href="#job-{{ job.unique_id }}">{{ job.company }} — {{ job.title }}</a> {% for membership in job.etfs %}<span class="badge">{{ membership }}</span>{% endfor %}</li>{% else %}<li class="muted">No qualifying jobs.</li>{% endfor %}</ul>{% endfor %}
+</section>
+<section id="companies"><h2>Company Profiles</h2>
+{% for name, company in companies.items() if jobs|selectattr('company','equalto',name)|list %}
+<article class="card company"><h3>{{ company.name }}{% if company.ticker %} ({{ company.ticker }}){% endif %}</h3><p>{% for etf in company.etfs %}<span class="badge">{{ etf }}</span>{% endfor %}<span class="badge">{{ company.great_place_rating }}</span></p>
+<div class="job-grid">
+<div><strong>Headquarters</strong><br>{{ company.headquarters }}<br><strong>Industry</strong><br>{{ company.industry }}<br><strong>Mission</strong><br>{{ company.mission }}</div>
+<div><strong>Current growth drivers</strong><ul>{% for item in company.growth_drivers %}<li>{{ item }}</li>{% else %}<li class="muted">Not researched</li>{% endfor %}</ul><strong>Recent performance</strong><br>{{ company.recent_performance }}</div>
+<div><strong>Relevant news</strong><ul>{% for item in company.recent_news %}<li>{{ item }}</li>{% else %}<li class="muted">No recent filings or announcements retrieved</li>{% endfor %}</ul><strong>Five-year outlook (analysis, not a forecast of fact)</strong><br>{{ company.five_year_outlook }}</div>
+<div><strong>Career assessment</strong><br>{{ company.career_assessment }}<br><strong>Sponsorship assessment</strong><br>{{ company.sponsorship_assessment }}<br><strong>E-Verify</strong><br>{{ company.everify|title }}<br><strong>Key risks</strong><ul>{% for item in company.risks %}<li>{{ item }}</li>{% else %}<li class="muted">Not researched</li>{% endfor %}</ul></div>
+</div>
+{% if company.sources %}<p class="muted"><strong>Sources:</strong> {% for source in company.sources %}<a href="{{ source }}">{{ source }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+</article>{% endfor %}
+</section>
+<section id="details"><h2>Job Detail Cards</h2>
+{% for job in jobs %}<details class="job filterable" id="job-{{ job.unique_id }}" data-etf="{{ job.etfs|join(' ') }}" data-state="{{ job.state }}" data-category="{{ job.category }}" data-score="{{ job.score }}" data-sponsor="{{ job.sponsorship }}" data-arrangement="{{ job.arrangement }}" data-company="{{ job.company|lower }}" data-date="{{ job.publication_date or '' }}">
+<summary><span class="score">{{ job.score }}</span><span><strong>{{ job.title }}</strong><br><span class="muted">{{ job.company }} · {{ job.location }}</span></span>{% for etf in job.etfs %}<span class="badge">{{ etf }}</span>{% endfor %}</summary>
+<div class="job-body"><p><a class="apply" href="{{ job.url }}" rel="noopener">Apply on official source</a></p>
+<div class="job-grid">
+<div class="panel"><h4>Position</h4><strong>Requisition:</strong> {{ job.requisition_id or 'Not confirmed' }}<br><strong>Type:</strong> {{ job.employment_type }}<br><strong>Arrangement:</strong> {{ job.arrangement }}<br><strong>Location:</strong> {{ job.city }} {{ job.state }}<br><strong>Published:</strong> {{ job.publication_date or 'Not confirmed' }}<br><strong>First detected:</strong> {{ job.first_detected }}<br><strong>Deadline:</strong> {{ job.deadline or 'Not confirmed' }}<br><strong>Salary:</strong> {{ job.salary.display }} ({{ job.salary.confidence }} confidence)</div>
+<div class="panel"><h4>Fit and authorization</h4><strong>Sponsorship:</strong> {{ job.sponsorship }}<br><strong>E-Verify:</strong> {{ job.everify }}<br><strong>Restrictions:</strong> {{ job.restrictions|join('; ') or 'None identified; confirm independently' }}<br><strong>Reasons:</strong><ul>{% for item in job.ranking_reasons %}<li>{{ item }}</li>{% endfor %}</ul></div>
+<div class="panel"><h4>Score breakdown — total {{ job.score }}/100</h4>{% for key, value in job.score_breakdown.items() %}<div>{{ key }}: <strong>{{ value }}</strong></div>{% endfor %}
+{% if job.score_penalties %}<div style="margin-top:.5rem"><strong>Penalties applied</strong>{% for key, value in job.score_penalties.items() %}<div class="muted">{{ value }} — {{ key }}</div>{% endfor %}</div>{% endif %}</div>
+</div>
+<h4>Description summary</h4><p>{{ job.description_summary or 'Not available' }}</p>
+<div class="job-grid">
+<div><h4>Required qualifications</h4><ul>{% for item in job.required_qualifications %}<li>{{ item }}</li>{% else %}<li>Not reliably extracted; review the official description.</li>{% endfor %}</ul></div>
+<div><h4>Preferred qualifications</h4><ul>{% for item in job.preferred_qualifications %}<li>{{ item }}</li>{% else %}<li>Not reliably extracted; review the official description.</li>{% endfor %}</ul></div>
+<div><h4>Salary provenance</h4><p>{{ job.salary.source or 'No employer range found' }}<br><span class="muted">{{ job.salary.method or 'No estimate generated' }}</span></p></div>
+</div>
+<div class="job-grid">
+<div><h4>Priority keywords</h4><p>{{ job.resume_keywords|join(' · ') }}</p><h4>Skills to emphasize</h4><ul>{% for item in job.skills_to_emphasize %}<li>{{ item }}</li>{% endfor %}</ul></div>
+<div><h4>Resume evidence</h4><ul>{% for item in job.resume_evidence %}<li>{{ item }}</li>{% endfor %}</ul><h4>Suggested bullet</h4><p>{{ job.suggested_bullet }}</p></div>
+<div><h4>Likely gaps to confirm</h4><ul>{% for item in job.resume_gaps %}<li>{{ item }}</li>{% endfor %}</ul><h4>Interview preparation</h4><ol>{% for item in job.interview_topics %}<li>{{ item }}</li>{% endfor %}</ol></div>
+</div>
+{% if job.cautions %}<div class="warning"><strong>Cautions:</strong> {{ job.cautions|join('; ') }}</div>{% endif %}
+<p class="muted"><strong>Sources:</strong> {% for source in job.sources %}<a href="{{ source }}">{{ source }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</p>
+</div></details>{% endfor %}
+</section>
+<section id="insights"><h2>Market and Industry Insights</h2>
+<p class="muted">Each theme below is counted from the qualifying postings in this report, not asserted from outside market commentary. Themes with no supporting opening are omitted.</p>
+{% if themes %}
+<div class="table-wrap"><table><thead><tr><th>Theme</th><th>Qualifying openings</th><th>Employers hiring into it</th></tr></thead>
+<tbody>{% for item in themes %}<tr><td><strong>{{ item.theme }}</strong></td><td>{{ item.count }}</td><td>{% for job in item.examples %}<a href="#job-{{ job.unique_id }}">{{ job.company }} — {{ job.title }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="muted">No qualifying openings were found, so no hiring theme can be evidenced from this run.</p>{% endif %}
+{% if highlights %}<h3>Employers with the most qualifying openings</h3><ul>{% for item in highlights %}<li><strong>{{ item.name }}</strong> — {{ item.count }} opening{{ '' if item.count == 1 else 's' }}{% if item.company.industry != 'Not confirmed' %} · {{ item.company.industry }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+</section>
+<section id="changes"><h2>Changes Since Previous Report</h2><h3>New jobs</h3><ul>{% for job in jobs if job.change_status == 'new' %}<li>{{ job.company }} — {{ job.title }}</li>{% else %}<li>None</li>{% endfor %}</ul><h3>Still open or changed</h3><ul>{% for job in jobs if job.change_status != 'new' %}<li>{{ job.company }} — {{ job.title }} ({{ job.change_status }}){% if job.change_status == 'changed' %} <span class="muted">— salary, location, requirements or sponsorship wording moved since the last run; re-read the listing</span>{% endif %}</li>{% else %}<li>None</li>{% endfor %}</ul><h3>Removed or inactive</h3><ul>{% for job in removed %}<li>{{ job.company }} — {{ job.position }}</li>{% else %}<li>None</li>{% endfor %}</ul></section>
+<section id="method"><h2>Methodology and Disclaimer</h2><p>Official ATS APIs and configured ETF-provider CSV sources were searched on {{ stats.generated_at.date() }}. Jobs require a confirmed publication date within the configured 15-day window by default, a relevant engineering title, an eligible location, and no detected citizenship or active-clearance disqualification. The 100-point model weights role relevance (20), entry-level fit (15), geography (15), work authorization and sponsorship (15), company outlook (10), learning potential (10), compensation (5), freshness (5), and strategy alignment (5), with documented penalties. Salary estimates are always labeled separately from employer-published ranges.</p><p>Sponsorship, E-Verify, export-control, salary, company research, and job availability can change and must be independently confirmed. “Unknown” means evidence was insufficient. This report is career-research assistance, not legal, immigration, financial, or investment advice. No sponsorship outcome is guaranteed.</p></section>
+</main>
+<footer>Electronic Engineering Job Finder · Local standalone report</footer>
+<script>
+(()=>{const controls=[...document.querySelectorAll('.filters input,.filters select')],rows=[...document.querySelectorAll('.filterable')],count=document.querySelector('#filter-count');
+function filter(){const v=id=>document.querySelector(id).value.trim().toLowerCase(),etf=v('#f-etf'),state=v('#f-state'),cat=v('#f-category'),score=Number(v('#f-score')||0),sponsor=v('#f-sponsor'),arr=v('#f-arrangement'),company=v('#f-company'),date=v('#f-date');let shown=0;
+rows.forEach(el=>{const d=el.dataset,ok=(!etf||d.etf.toLowerCase().split(' ').includes(etf))&&(!state||d.state.toLowerCase()===state)&&(!cat||d.category.toLowerCase()===cat)&&(Number(d.score)>=score)&&(!sponsor||d.sponsor.toLowerCase().includes(sponsor))&&(!arr||d.arrangement.toLowerCase()===arr)&&(!company||d.company.includes(company))&&(!date||d.date>=date);el.classList.toggle('hidden',!ok);if(ok&&el.tagName==='TR')shown++});count.textContent=`${shown} summary result${shown===1?'':'s'} shown`; }
+controls.forEach(el=>el.addEventListener('input',filter));filter()})();
+</script>
+</body></html>

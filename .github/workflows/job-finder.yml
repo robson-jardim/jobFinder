@@ -1,0 +1,97 @@
+name: Electronic Engineering Job Finder
+
+on:
+  schedule:
+    # The timezone gate below selects 7 AM Eastern across DST transitions.
+    - cron: "0 11 * * 1,4"
+    - cron: "0 12 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Eastern schedule
+        if: github.event_name == 'schedule'
+        id: eastern
+        shell: bash
+        run: |
+          # Both cron entries fire; only the one landing on 07:00 Eastern runs.
+          # A queue delay past the hour skips the run rather than reporting at
+          # the wrong local time; the next scheduled slot picks it up.
+          hour="$(TZ=America/New_York date +%H)"
+          if [ "$hour" = "07" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false (Eastern hour is $hour)" >> "$GITHUB_STEP_SUMMARY"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: github.event_name != 'schedule' || steps.eastern.outputs.run == 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        if: github.event_name != 'schedule' || steps.eastern.outputs.run == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Generate report
+        if: github.event_name != 'schedule' || steps.eastern.outputs.run == 'true'
+        env:
+          # Optional overrides. Each accepts a URL or a path to a checked-in file.
+          ETF_QQQ_URL: ${{ secrets.ETF_QQQ_URL }}
+          ETF_ARKQ_URL: ${{ secrets.ETF_ARKQ_URL }}
+          ETF_VDE_URL: ${{ secrets.ETF_VDE_URL }}
+          ETF_GRID_URL: ${{ secrets.ETF_GRID_URL }}
+          # The SEC asks automated clients to identify themselves.
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+        # No LLM key is passed: nothing in this release reads one.
+        run: python main.py run 2>&1 | tee output/run.log
+
+      - name: Preserve report, history, and logs
+        if: github.event_name != 'schedule' || steps.eastern.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-finder-${{ github.run_id }}
+          path: |
+            output/*.html
+            output/*.sqlite3
+            output/*.log
+          if-no-files-found: warn
+          retention-days: 30
+
+  publish:
+    # Opt-in only: set the COMMIT_REPORT repository variable to "true".
+    needs: report
+    if: vars.COMMIT_REPORT == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: reports
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: job-finder-${{ github.run_id }}
+          path: incoming
+
+      - name: Commit the latest report to the reports branch
+        run: |
+          mkdir -p reports
+          cp incoming/*.html reports/ 2>/dev/null || exit 0
+          rm -rf incoming
+          git config user.name "job-finder[bot]"
+          git config user.email "job-finder@users.noreply.github.com"
+          git add reports
+          git diff --staged --quiet || git commit -m "Job report ${{ github.run_id }}"
+          git push origin reports

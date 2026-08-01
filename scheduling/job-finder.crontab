@@ -1,0 +1,5 @@
+# Replace both absolute paths. CRON_TZ is supported by many Linux cron
+# implementations. On macOS, ensure the system timezone is America/New_York.
+CRON_TZ=America/New_York
+0 7 * * 1,4 /absolute/path/jobFinder-1/.venv/bin/python /absolute/path/jobFinder-1/main.py run >> /absolute/path/jobFinder-1/output/scheduler.log 2>&1
+

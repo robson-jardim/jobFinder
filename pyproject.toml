@@ -1,0 +1,24 @@
+[project]
+name = "job-finder"
+version = "1.0.0"
+description = "Entry-level Electronic Engineering job finder, ranker, and HTML reporter"
+readme = "README.md"
+# The spec targets 3.11+. The code itself is compatible back to 3.9, which is
+# what macOS ships, so the floor is set there and 3.11+ is the tested target.
+requires-python = ">=3.9"
+dependencies = [
+    "Jinja2>=3.1,<4",
+    "PyYAML>=6.0,<7",
+    "requests>=2.32,<3",
+    "python-dateutil>=2.9,<3",
+    "tenacity>=8.2,<10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9", "responses>=0.25,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Makes the package importable regardless of the working directory.
+pythonpath = ["."]
+addopts = "-q"
